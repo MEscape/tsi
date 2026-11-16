@@ -1,0 +1,134 @@
+# Evaluation protocol (pre-registration)
+
+Status: **v1.0, frozen 2026-11-15.** The owner approved the proposed defaults (message "continue
+recommended") before any run took place, so they are binding from this commit (ADR-0009, rule 5).
+All numbers were my proposed defaults, chosen
+so that a pass is unlikely by chance and a fail is informative. They are not derived from data and
+may be changed only **before** the first run, or afterwards by a dated amendment with a reason.
+
+## 1. Scope
+Governs experiments E0 to E5 in `docs/research/research_roadmap.md` and the hypotheses of ADR-0007
+(RQ1, RQ2, RQ3). Public-data experiments (E6) need their own addendum after licence checks.
+
+## 2. Common set-up
+- **Seeds:** 30 per scenario and parameter setting (the novelty assessment requires at least 20).
+  Master seeds 1 to 30; child seeds per entity and channel.
+- **System size:** default 8 entities, 24 channels (including 3 context channels), 4,000 time steps
+  per run; sensitivity runs at 4 and 16 entities.
+- **Causal order:** detectors process batches in time order and use only past data.
+- **Ground truth** is readable only inside `evaluation`. Detectors see observation batches only.
+- **Manifest** per run: scenario hash, seed, detector-configuration hash, `uv.lock` hash, code
+  revision, protocol version, metrics. All runs are reported, including failed ones.
+- **Statistics:** mean and 95 percent bootstrap confidence interval over seeds (10,000 resamples);
+  paired comparisons use the per-seed difference.
+
+## 3. Scenario catalogue (simulator requirements)
+
+| ID | Description | Purpose |
+|---|---|---|
+| S0 | Value anomalies: spikes and level shifts on single channels | Sanity check of baselines |
+| S1 | Relation change with **unchanged marginals**: coupling strength between a pair changes, each channel's mean and variance stay fixed | Core test: must defeat M0 |
+| S2 | Legitimate regime change: coupling changes as a known function of a context channel; **no fault** | Measures false alarms at regime changes (RQ1) |
+| S3 | Regime change with a simultaneous true relation fault | Fault versus regime separation |
+| S4 | Gradual drift of a coupling | Adaptation and delay |
+| S5 | Observation-process faults: stuck sensor, offset, communication outage | Robustness; labelled separately from system anomalies (ADR-0002) |
+| S6 | Missingness 0, 10, 25, 40 percent, at random and in bursts | Robustness (E3) |
+
+Each scenario records the true coupling graph over time, regime intervals, fault intervals and
+observation-process faults as ground truth.
+
+## 4. Definitions
+- **Alarm:** a detector output naming a relation (or channel) and a time.
+- **True change:** a ground-truth interval during which a named relation is faulty.
+- **Tolerance window W:** 2 window lengths of the detector configuration, fixed per scenario family
+  before runs.
+- **True positive:** at least one alarm on the correct relation in [start, start + W] of a true change.
+  **Detection delay:** time from the start of the change to the first such alarm.
+- **False alarm:** an alarm on a relation outside every true change interval extended by W.
+- **False alarms per regime change (FAR-RC):** false alarms in [t, t + W] after each legitimate regime
+  change t, averaged over regime changes (S2).
+- **No point adjustment** and no credit for alarms far from the change; metrics are event-level and
+  delay-aware, in the spirit of the streaming scoring of `lavin2015nab`.
+- **Localisation F1:** precision and recall over (relation, change) pairs.
+- **Calibration error:** relative deviation of the empirical false-alarm rate on fault-free
+  stretches from the nominal level.
+
+## 5. Hypotheses and decision rules (frozen at commit time)
+
+| ID | Claim | Experiment | Supported only if all hold | Rejected if |
+|---|---|---|---|---|
+| E0 | Harness is deterministic and leak-free | all | Same seed gives identical data (golden hash); shuffling identifiers and metadata leaves detector output unchanged; a classifier on metadata alone predicts labels no better than chance (AUROC below 0.55) | Any check fails: fix before proceeding |
+| E0b | Scenario S1 is not trivial | S1 | M0 recall at a matched false-alarm rate is at most 0.10 | M0 recall above 0.10: redesign S1 |
+| RQ3 | Simple baselines are not enough | S1 to S4 | M3 beats M1 and M2 on localisation F1 with the lower bound of the 95 percent CI of the paired difference above 0 | A simple baseline matches or beats M3 (CI includes 0 or is below): stop describing a mechanism (ADR-0007, stop rule) |
+| RQ1 / H1 | Context conditioning reduces false alarms at regime changes | S2, S3 | FAR-RC of M3 is at least 30 percent lower than M2 (relative); median detection delay of M3 is at most 10 percent worse; recall of M3 is at least recall of M2 minus 0.02; paired CI excludes 0 | Any condition fails |
+| RQ1b | Context is needed | S2, S3 | M3 with context withheld (reduces to M2) loses at least half of M3's FAR-RC improvement | Ablation matches M3 |
+| E3 | Robustness to missingness | S6 | Localisation F1 at 25 percent missingness at least 70 percent of F1 at 0 percent | Below 70 percent |
+| E4 | Calibration holds under drift | S4 | Calibration error at most 25 percent relative on fault-free stretches | Above 25 percent |
+| RQ2 / E5 | Same core, configured only, works on two other simulated domain profiles | S1 to S3 in city, automotive and IT profiles | Localisation F1 in each other domain at least 80 percent of the in-domain value, with no domain code added to the core (architecture tests stay green) | Below 80 percent or any core change needed |
+
+Primary metric for ranking: localisation F1; secondary: FAR-RC, delay, calibration error, cost.
+
+## 6. Outcomes and what may be claimed
+- RQ3 rejected: record the negative result; no mechanism claim.
+- RQ1 supported but RQ2 rejected: "context conditioning helped within a simulated domain; transfer
+  not shown", nothing more.
+- All supported: still **only simulated evidence**. No novelty or universality claim before Stage 2
+  to 4 of `benchmark_strategy.md` and a closer prior-art check (CHASM, CGSTA, CANDI,
+  Causal-RuLSIF read in full).
+
+## 7. Amendments
+- 2026-11-15: v0.1 thresholds approved unchanged and frozen as v1.0. No run had taken place.
+- 2026-11-15, **before the first registered run** (A1): operational definitions that v1.0 left open.
+  - *Matched false-alarm rate:* 1.0 false-alarm episode per 1,000 steps. For each run and detector,
+    the operating threshold is the lowest of 40 score quantiles (plus "no alarms") whose rate is at
+    most that value. The choice uses the run's ground truth; it is an evaluation device for
+    comparing detectors at equal false-alarm rate, not a description of deployment.
+  - *Episode merge gap:* 50 steps. *Tolerance window W:* 200 steps (twice the M1 window of 100).
+  - *Matching modes:* `strict` (same relation, or same entity for a channel alarm on a value event)
+    and `lenient` (any alarm involving an entity of the event). E0b uses `lenient`, pooled over
+    seeds 1 to 30 of S1, so that even a detector that cannot name relations gets the benefit of the
+    doubt.
+  - *Scenario parameters for the registered run:* S1 and S0 factory defaults (8 entities, 4,000
+    steps, autocorrelation 0.7, seasonal amplitude 0.5; S1: two pairs change from 0.8 to 0.0; S0: 10
+    spikes and 4 level shifts), master seeds 1 to 30.
+  - *Detector settings:* the defaults in the code at the commit that holds this amendment. M0's
+    seasonal-naive residual variant (section 4 of the baseline list) is **not implemented**; M0 is the
+    EWMA z-score only. M2 (lagged coefficients) is kept as specified even though ADR-0012 now explains
+    why it cannot see S1.
+  - *E0 leakage in this increment:* identifier-and-column-order invariance for every baseline, and a
+    structural check that the metadata (timestamps, status) is constant, hence label-free. The
+    classifier-based metadata test (AUROC below 0.55) waits for scenarios with missingness.
+  - *Disclosure:* before this amendment I ran all four baselines on S1 seeds 1 to 10 to set the
+    expectations of unit tests (exploratory). It used exactly the values above, which I had chosen
+    before seeing any result; no scenario or detector parameter was changed afterwards. Seeds 1 to 10
+    are therefore not unseen for E0b. E0b checks the design of S1 and is not a test of the candidate
+    method; RQ1 to RQ3 and E2 to E5 have not been run.
+- 2026-11-15, **after the E0/E0b run, before any run of RQ1 to RQ3 or E2 to E5** (A2): the static
+  baseline for RQ1, RQ1b and RQ3 is the **strongest of M2 and M2r**, which on S1 is M2r (59 of 60
+  changes found against 0 for M2). This is a post-hoc change prompted by results; it makes the
+  hypotheses harder to confirm, never easier. The criteria in section 5 otherwise stand, with "M2"
+  read as "the strongest static baseline". Results are in `docs/experiments/results_e0_e1.md`.
+- Observation on E0b (no change to the criterion): the registered test passed at its limit (0.100) and
+  the result is consistent with chance level; see the interpretation in the results document.
+- 2026-11-15, **before any run of S2 or S3** (A3): (a) a static linear model with the context as
+  exogenous input (VARX; the idea of dynamic mode decomposition with control, see
+  `docs/research/prior_art_deep_read.md`) joins the comparator set; the "strongest static baseline" of
+  A2 becomes the strongest of M2, M2r and VARX. (b) Average run lengths (ARL0, ARL1) are reported in
+  addition to the section 4 metrics, with no pass criterion attached, so results can be read against
+  the literature. (c) Before any comparison with spectral or Granger-type detectors a scenario with
+  lagged coupling (S1b) must exist, because S1 cannot show them (ADR-0012). (d) ADR-0013 (proposed)
+  defines the S2/S3 scenarios and FAR-RC bookkeeping.
+- 2026-11-15 (A4, **before any run of RQ1**): interpretation only, no change of criteria. Per ADR-0007
+  (amendment) RQ1 confirms an established multimode-monitoring principle. A supported RQ1 is not a
+  novelty claim; an unsupported RQ1 is surprising and must first trigger an inspection of the simulator
+  (S2 and S3 definitions, mode structure) before any statement about the method.
+- Simulator limits that bound the claims of S1 to S3 are in ADR-0012.
+
+Each future amendment is listed here with date, reason and whether any run preceded it.
+
+## 8. Known weaknesses of this protocol
+- The thresholds are judgement, not derived; a different team might choose differently.
+- The simulator defines what "relation change" is, so results depend on its design. This is why E0b
+  and a trivial-baseline check exist, and why real-data stages follow.
+- 30 seeds give tight intervals only if between-seed variance is moderate; the protocol should be
+  re-examined after E0 if it is not.

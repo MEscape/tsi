@@ -1,0 +1,135 @@
+"""End-to-end tests of the runner and the leakage checks on simulated scenarios."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tsi.bootstrap.wiring import baseline_factories, make_runner, make_simulator
+from tsi.modules.detection.contracts import Detector
+from tsi.modules.evaluation.application.leakage import (
+    identifier_invariance,
+    metadata_is_label_free,
+)
+from tsi.modules.evaluation.application.runner import config_hash
+from tsi.modules.evaluation.contracts import ExperimentSettings, RunManifest
+from tsi.modules.simulation.application.scenarios import s0_value_anomalies, s1_relation_change
+
+FACTORIES = baseline_factories()
+SETTINGS = ExperimentSettings()
+RUNNER = make_runner()
+
+
+def result_for(run_result, name: str):  # type: ignore[no-untyped-def]
+    detector_id = FACTORIES[name]().detector_id
+    return next(r for r in run_result.results if r.detector_id == detector_id)
+
+
+class TestRunner:
+    def test_only_the_residual_correlation_detector_finds_every_change_in_s1(self) -> None:
+        """Measured on this seed: at an equal false-alarm rate the marginal detector (M0) and the
+        lagged-coefficient detector (M2) find nothing, the rolling correlation (M1) some, and the
+        residual-correlation detector (M2r) all. Whole-experiment numbers are in
+        docs/experiments/results_e0_e1.md."""
+        run = RUNNER.run(s1_relation_change(1), list(FACTORIES.values()), SETTINGS)
+
+        assert run.n_true_events == 2
+        by_name = {name: result_for(run, name) for name in FACTORIES}
+        assert by_name["m0"].lenient.recall == 0.0
+        assert by_name["m2"].strict.recall == 0.0
+        assert by_name["m1"].strict.recall == 0.5
+        assert by_name["m2r"].strict.recall == 1.0
+        assert by_name["m2r"].strict.far_per_1000 <= SETTINGS.target_far_per_1000
+
+    def test_m0_finds_value_anomalies_in_s0(self) -> None:
+        run = RUNNER.run(s0_value_anomalies(1), [FACTORIES["m0"]], SETTINGS)
+
+        only = run.results[0]
+        assert only.strict.n_events == 14
+        assert only.strict.recall is not None
+        assert only.strict.recall >= 0.6
+        assert only.strict.far_per_1000 <= SETTINGS.target_far_per_1000
+
+    def test_every_operating_point_respects_the_target_false_alarm_rate(self) -> None:
+        run = RUNNER.run(s1_relation_change(2), list(FACTORIES.values()), SETTINGS)
+
+        for result in run.results:
+            assert result.strict.far_per_1000 <= SETTINGS.target_far_per_1000
+            assert result.lenient.far_per_1000 <= SETTINGS.target_far_per_1000
+
+    def test_results_are_reproducible(self) -> None:
+        first = RUNNER.run(s1_relation_change(3), [FACTORIES["m1"]], SETTINGS)
+        second = RUNNER.run(s1_relation_change(3), [FACTORIES["m1"]], SETTINGS)
+
+        assert first == second
+
+    def test_the_result_is_traceable_and_serialisable(self) -> None:
+        spec = s1_relation_change(4)
+        run = RUNNER.run(spec, [FACTORIES["m0"]], SETTINGS)
+        manifest = RunManifest(
+            protocol_version=SETTINGS.protocol_version,
+            code_revision="test",
+            lock_hash="test",
+            settings=SETTINGS,
+            runs=(run,),
+        )
+
+        decoded = json.loads(manifest.model_dump_json())
+
+        assert decoded["runs"][0]["seed"] == 4
+        assert decoded["runs"][0]["scenario_hash"] == make_simulator().generate(spec).scenario_hash
+        assert len(decoded["runs"][0]["results"][0]["config_hash"]) == 64
+
+    def test_the_config_hash_follows_the_configuration(self) -> None:
+        from tsi.modules.detection.baselines import ChannelZScore, ZScoreConfig
+
+        assert config_hash(ChannelZScore()) == config_hash(ChannelZScore())
+        assert config_hash(ChannelZScore()) != config_hash(
+            ChannelZScore(ZScoreConfig(report_threshold=4.0))
+        )
+
+    def test_the_chunk_size_does_not_change_the_result(self) -> None:
+        small = ExperimentSettings(chunk_rows=7)
+
+        assert RUNNER.run(s1_relation_change(5), [FACTORIES["m2r"]], small) == RUNNER.run(
+            s1_relation_change(5), [FACTORIES["m2r"]], SETTINGS
+        )
+
+
+class TestLeakageChecks:
+    @pytest.mark.parametrize("name", list(FACTORIES))
+    def test_detectors_are_invariant_to_identifiers_and_column_order(self, name: str) -> None:
+        run = make_simulator().generate(s1_relation_change(1, n_steps=2000))
+
+        assert identifier_invariance(FACTORIES[name], run, seed=11) == []
+
+    def test_the_check_catches_a_detector_that_reads_identifiers(self) -> None:
+        class Peeking:
+            """Alarms on the channel whose name sorts first: reads meaning out of identifiers."""
+
+            def __init__(self) -> None:
+                self._inner = FACTORIES["m0"]()
+
+            @property
+            def detector_id(self) -> str:
+                return "peeking"
+
+            def config(self) -> dict[str, object]:
+                return {}
+
+            def update(self, batch):  # type: ignore[no-untyped-def]
+                alarms = self._inner.update(batch)
+                first = min(batch.channel_ids)
+                return [a for a in alarms if a.channels == (first,)]
+
+        run = make_simulator().generate(s0_value_anomalies(1))
+        factory: type[Detector] = Peeking
+
+        assert identifier_invariance(factory, run, seed=3) != []
+
+    def test_simulated_metadata_carries_no_label_information(self) -> None:
+        simulator = make_simulator()
+
+        for spec in (s0_value_anomalies(1), s1_relation_change(1)):
+            assert metadata_is_label_free(simulator.generate(spec))
