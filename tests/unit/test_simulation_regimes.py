@@ -223,7 +223,7 @@ class TestScenarioDefinitions:
             assert fault.rho_before in (pytest.approx(0.8), pytest.approx(0.2))
         regime_gap = 0.8 - 0.2
         assert (
-            0.5 < regime_gap
+            regime_gap > 0.5
         )  # a static reference cannot separate fault from regime by size alone
 
     def test_faults_and_regime_changes_are_kept_apart_in_the_ground_truth(self) -> None:
