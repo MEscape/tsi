@@ -32,6 +32,7 @@ class OperatingPoint(_Frozen):
     f1: float | None
     far_per_1000: float
     median_delay_steps: float | None
+    far_rc: float | None = None  # false episodes per legitimate regime change (None: no regimes)
 
 
 class DetectorResult(_Frozen):
@@ -48,6 +49,7 @@ class RunResult(_Frozen):
     seed: int
     n_steps: int
     n_true_events: int
+    n_regime_changes: int = 0
     results: tuple[DetectorResult, ...]
 
 

@@ -186,3 +186,55 @@ class TestThresholds:
         result = at_matched_far(AlarmTable([]), [EVENT], N, TOL, GAP, "strict", target_far=1.0)
 
         assert (result.n_episodes, result.recall) == (0, 0.0)
+
+
+class TestFalseAlarmsPerRegimeChange:
+    """Regime changes are legitimate, so alarms soon after one are false alarms (protocol 4)."""
+
+    def far_rc(self, alarms: list[AlarmRecord], regimes: list[int]) -> float | None:
+        return compute_metrics(AlarmTable(alarms), [], N, TOL, GAP, "strict", 0.0, regimes).far_rc
+
+    def test_counts_false_episodes_in_the_window_after_each_regime_change(self) -> None:
+        alarms = [
+            relation(OTHER, 420),  # 20 after the first regime change
+            relation(frozenset({"e5", "e6"}), 430),  # another target, also inside
+            relation(OTHER, 700),  # outside every window
+        ]
+
+        assert self.far_rc(alarms, [400, 800]) == 1.0  # (2 + 0) / 2 regime changes
+
+    def test_the_window_is_inclusive_at_both_ends(self) -> None:
+        assert self.far_rc([relation(OTHER, 400)], [400]) == 1.0
+        assert self.far_rc([relation(OTHER, 450)], [400]) == 1.0  # 400 + TOL
+        assert self.far_rc([relation(OTHER, 451)], [400]) == 0.0
+        assert self.far_rc([relation(OTHER, 399)], [400]) == 0.0
+
+    def test_it_is_undefined_without_regime_changes(self) -> None:
+        assert self.far_rc([relation(OTHER, 420)], []) is None
+
+    def test_alarms_that_detect_a_true_event_are_not_counted(self) -> None:
+        metrics = compute_metrics(
+            AlarmTable([relation(PAIR, 120)]), [EVENT], N, TOL, GAP, "strict", 0.0, [100]
+        )
+
+        assert metrics.far_rc == 0.0
+
+    def test_an_episode_counts_once_at_its_first_alarm(self) -> None:
+        alarms = [relation(OTHER, 410), relation(OTHER, 415), relation(OTHER, 420)]
+
+        assert self.far_rc(alarms, [400]) == 1.0
+
+    def test_the_threshold_removes_alarms_from_the_count(self) -> None:
+        table = AlarmTable([relation(OTHER, 420, 0.3), relation(frozenset({"e5", "e6"}), 430, 0.9)])
+
+        low = compute_metrics(table, [], N, TOL, GAP, "strict", 0.0, [400]).far_rc
+        high = compute_metrics(table, [], N, TOL, GAP, "strict", 0.5, [400]).far_rc
+
+        assert (low, high) == (2.0, 1.0)
+
+    def test_matched_far_passes_the_regime_changes_through(self) -> None:
+        result = at_matched_far(
+            AlarmTable([relation(OTHER, 420, 0.3)]), [], N, TOL, GAP, "strict", 5.0, 10, [400]
+        )
+
+        assert result.far_rc == 1.0

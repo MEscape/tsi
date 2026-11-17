@@ -28,13 +28,13 @@ referenced from ADRs, commits and results.
 |---|---|
 | Direction | TSI is an experimental research framework for relation-aware change detection (ADR-0007). **No novelty claim.** Prior-art gate: no defensible new contribution found; the idea behind H1 is established in multimode process monitoring (`docs/research/prior_art_deep_read.md`). Value lies in the harness, comparison and cross-domain test. |
 | Architecture | Modular monolith; modules `simulation`, `detection`, `evaluation`, `profiles` (skeleton only); shared vocabulary `Entity`, `Channel`, `Relation`, `ObservationBatch`; boundaries enforced by architecture tests with self-checks (ADR-0002, 0009 to 0011). |
-| Simulator | Scenarios S0 (value anomalies) and S1 (relation change, unchanged marginals); deterministic; ground truth separate and private to evaluation (ADR-0012). |
-| Detectors | M0 EWMA z-score; M1 rolling correlation; M2 static VAR coefficients; M2r static VAR residual correlation. All streaming, causal, chunk-invariant. |
+| Simulator | Scenarios S0, S1 (ADR-0012) and, new, S2/S3a/S3b with a context channel, operating modes, gradual transitions and relative faults (ADR-0013). Deterministic; ground truth separate and private to evaluation. |
+| Detectors | M0 EWMA z-score; M1 rolling correlation; M2 static VAR coefficients; M2r static VAR residual correlation. All streaming, causal, chunk-invariant, role-aware (context channels never alarm). |
 | Evaluation | Event-level delay-aware metrics, matched-false-alarm operating points, runner, leakage checks, manifests. Protocol v1.0 + amendments A1, A2, A3. |
 | Results so far | E0 pass; E0b pass at the boundary (consistent with chance); S1 baseline picture: M2r 59/60, M1 26/60, M0 and M2 none. **No hypothesis (RQ1 to RQ3) has been tested.** |
-| Tests | 211 pass; tooling `uv` with `uv.lock` (ADR-0006). |
+| Tests | 282 pass; tooling `uv` with `uv.lock` (ADR-0006); git history from 2026-11-15. |
 | Research coverage | 8 of 24 areas partly covered, 16 not researched. Prior art read in depth: CHASM (large part); others abstract or extract level. |
-| Not done | Context and regime scenarios (S2, S3), candidate method M3, calibration, profiles, public datasets, CI, git history. |
+| Not done | VARX comparator and M3, calibration runs and the calibrated operating point, RQ1 experiment, profiles, public datasets, CI. |
 
 ### Known caveats (keep visible)
 1. S1 couples channels **contemporaneously** only. Lag-based detectors cannot see it by construction (ADR-0012).
@@ -52,7 +52,7 @@ referenced from ADRs, commits and results.
 
 1. **L-01, L-31** read ODMDwC fully and the multimode monitoring reviews (L-29 showed the field already covers H1's idea).
 2. **E-01, E-02** run the scripts that have never been run (needs Windows and Docker; V-01 is done).
-3. **S-01, S-02, D-01, V-03** context, regimes, role-aware detectors, FAR-RC (ADR-0013).
+3. ~~S-01, S-02, D-01, V-03~~ done. **S-22, V-18** calibration scenarios and the calibrated operating point (needed because the oracle operating point makes FAR-RC meaningless).
 4. **D-03, D-02** VARX comparator, then M3.
 5. **V-05** experiment E2 with pre-registered criteria; then **X-01** (Gate 4: continue, reframe or stop).
 
@@ -60,9 +60,10 @@ referenced from ADRs, commits and results.
 
 ## 3. Epic A: Scenario simulation (`S-`)
 
-- [ ] **S-01** (P0, M, deps: ADR-0013 accepted) Context channels and `ContextSpec`. *Done when:* simulator emits a categorical context channel with role `context`; per-mode correlation structures and optional mean shifts; tests for per-mode marginals, determinism, golden hash, seed independence.
-- [ ] **S-02** (P0, M, deps: S-01) Scenarios S2 (regime schedule only) and S3a/S3b (faults in stable regimes / starting within W after a regime change); `RegimeChange` in ground truth, never merged with faults. *Done when:* ground truth consistency tests as for S1.
-- [ ] **S-03** (P0, S, deps: S-01) Trivial-baseline check for S2: with per-mode mean shifts, quantify how much single-channel detectors fire at regime changes; keep the scenario informative (analogue of E0b).
+- [x] **S-01** (P0, M, deps: ADR-0013 accepted) Context channels and `ContextSpec`. *Done when:* simulator emits a categorical context channel with role `context`; per-mode correlation structures and optional mean shifts; tests for per-mode marginals, determinism, golden hash, seed independence. **Done 2026-11-15.** Context channel and modes; ADR-0013.
+- [x] **S-02** (P0, M, deps: S-01) Scenarios S2 (regime schedule only) and S3a/S3b (faults in stable regimes / starting within W after a regime change); `RegimeChange` in ground truth, never merged with faults. *Done when:* ground truth consistency tests as for S1. **Done 2026-11-15.** S2, S3a, S3b with `RegimeChange` ground truth.
+- [ ] **S-03** (P1, S, deps: S-01) Trivial-baseline check for S2: with per-mode mean shifts, quantify how much single-channel detectors fire at regime changes; keep the scenario informative (analogue of E0b).
+- [ ] **S-22** (P0, S, deps: S-01) Clean stationary calibration scenarios C0 (mode-0 structure) and C1 (mode-1 structure), no faults, no regime changes, seeds 101 to 110 (protocol A5b).
 - [ ] **S-04** (P1, M, deps: —) S1b: **lagged coupling** (cross-lag coefficients, optionally directed) with ground truth of lag and direction. Needed for fair comparison with Granger-type and spectral detectors (A3c).
 - [ ] **S-05** (P1, M, deps: —) S4: gradual drift of a coupling (ramp with onset and end), ground truth with both times.
 - [ ] **S-06** (P1, M, deps: —) S5: observation-process faults (stuck sensor, offset, communication outage), labelled separately from system anomalies (ADR-0002); outages as MISSING cells.
@@ -80,11 +81,11 @@ referenced from ADRs, commits and results.
 - [ ] **S-18** (P2, S, deps: —) Measure generator speed at 10^6 steps; vectorise the AR loop only if needed and without a new dependency.
 - [ ] **S-19** (P1, S, deps: —) Document the golden-hash update procedure for lock changes (what to inspect before updating).
 - [ ] **S-20** (P3, M, deps: U-09) Hierarchical entities (`part_of`) in the simulator.
-- [ ] **S-21** (P1, M, deps: S-01) Gradual mode transitions in S2 (ramps between mode structures), since transition phases are a known difficulty in multimode monitoring.
+- [x] **S-21** (P1, M, deps: S-01) Gradual mode transitions in S2 (ramps between mode structures), since transition phases are a known difficulty in multimode monitoring. **Done 2026-11-15.** Gradual transitions via `transition_steps`.
 
 ## 4. Epic B: Detectors (`D-`)
 
-- [ ] **D-01** (P0, L, deps: ADR-0013 accepted) Role-aware detectors: `DetectorFactory` takes channel declarations; base class splits signal and context columns; alarms only over signals. Update all baselines, tests, runner, leakage check.
+- [x] **D-01** (P0, L, deps: ADR-0013 accepted) Role-aware detectors: `DetectorFactory` takes channel declarations; base class splits signal and context columns; alarms only over signals. Update all baselines, tests, runner, leakage check. **Done 2026-11-15.** Role-aware detectors; factories take channel declarations.
 - [ ] **D-02** (P0, L, deps: D-01, D-03, L-01, L-31) **M3**: streaming, relation-level, mode-aware baseline in `detection.candidates` (per-mode static reference when the mode is observed; see `prior_art_deep_read.md`, L-29). Design note first. Must be compared with the strongest static baseline (A2, A3). Not a novelty claim.
 - [ ] **D-21** (P1, M, deps: D-02, L-31) Unknown-mode variant: identify the mode from the data (mixture model or clustering) instead of reading it from a context channel; compare with the observed-mode variant.
 - [ ] **D-03** (P0, M, deps: D-01) VARX static comparator (context as exogenous input).
@@ -120,7 +121,8 @@ referenced from ADRs, commits and results.
 
 - [x] **V-01** (done 2026-11-15, partially) `git init` and a first commit with a baseline tag. **History starts here**: earlier phases are one commit, so the timing of amendments A1 to A4 relative to the E0 run is documented in the protocol text but is not provable from history. From now on commit each amendment before the run it governs.
 - [ ] **V-02** (P0, S, deps: owner) Revise the E0b criterion for future runs to "not distinguishable from chance", with the chance-level computation documented (amendment A4).
-- [ ] **V-03** (P0, M, deps: S-02) Implement FAR-RC (false alarms per regime change) and regime handling in `evaluation.domain`; hand-computed tests plus mutation check.
+- [x] **V-03** (P0, M, deps: S-02) Implement FAR-RC (false alarms per regime change) and regime handling in `evaluation.domain`; hand-computed tests plus mutation check. **Done 2026-11-15.** FAR-RC in `evaluation.domain`, contracts and runner; degenerate at the oracle operating point (see V-18).
+- [ ] **V-18** (P0, M, deps: S-22) Calibrated operating point in `evaluation`: fix each detector's threshold on calibration runs (C0, and C1 for mode-aware detectors), apply it unchanged to evaluation seeds; oracle matched-FAR stays as a secondary report (protocol A5b). Hand-computed tests plus mutation check.
 - [ ] **V-04** (P1, M, deps: —) ARL0 and ARL1 summaries (long fault-free runs; single-change runs) for comparability with the changepoint literature.
 - [ ] **V-05** (P1, M, deps: D-02, D-03, V-03, S-02) Experiment E2: S2 and S3 with M2, M2r, VARX, M3; pre-registered decision rules implemented as code that writes a verdict file.
 - [ ] **V-06** (P1, M, deps: S-07, C-02, U-06) Experiments E3 (missingness), E4 (calibration), E5 (three profiles) as scripts.

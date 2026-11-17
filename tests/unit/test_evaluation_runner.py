@@ -15,7 +15,11 @@ from tsi.modules.evaluation.application.leakage import (
 )
 from tsi.modules.evaluation.application.runner import config_hash
 from tsi.modules.evaluation.contracts import ExperimentSettings, RunManifest
-from tsi.modules.simulation.application.scenarios import s0_value_anomalies, s1_relation_change
+from tsi.modules.simulation.application.scenarios import (
+    s0_value_anomalies,
+    s1_relation_change,
+    s2_regime_changes,
+)
 from tsi.shared.domain.model import Channel
 
 FACTORIES = baseline_factories()
@@ -82,6 +86,19 @@ class TestRunner:
         assert decoded["runs"][0]["seed"] == 4
         assert decoded["runs"][0]["scenario_hash"] == make_simulator().generate(spec).scenario_hash
         assert len(decoded["runs"][0]["results"][0]["config_hash"]) == 64
+
+    def test_regime_changes_are_counted_and_scored_as_false_alarm_opportunities(self) -> None:
+        run = RUNNER.run(s2_regime_changes(1), list(FACTORIES.values()), SETTINGS)
+
+        assert (run.n_true_events, run.n_regime_changes) == (0, 3)
+        assert all(r.strict.far_rc is not None for r in run.results)
+        assert all(r.strict.recall is None for r in run.results)  # no faults to find in S2
+
+    def test_scenarios_without_regimes_report_no_regime_metric(self) -> None:
+        run = RUNNER.run(s1_relation_change(1), [FACTORIES["m1"]], SETTINGS)
+
+        assert run.n_regime_changes == 0
+        assert run.results[0].strict.far_rc is None
 
     def test_the_config_hash_follows_the_configuration(self) -> None:
         from tsi.modules.detection.baselines import ChannelZScore, ZScoreConfig

@@ -1,6 +1,6 @@
 # Results: E0, E0b, E1 and S1 baseline characterisation
 
-Protocol: v1.0 with amendment A1. Seeds 1 to 30. Code revision: unversioned (no git repository).
+Protocol: v1.0 with amendment A1. Seeds 1 to 30. Code revision: 199e22f1752b8161b8902a70b7764ea1773c07c4.
 `uv.lock` SHA-256: b6a417749b69c3fd10a08fed29841c870627d2aee33a047b36c338987cde9b30.
 Settings: tolerance 200 steps, merge gap 50, matched false-alarm rate 1.0 per 1000 steps.
 

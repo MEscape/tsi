@@ -1,6 +1,7 @@
 # ADR-0013: Context channels, regime scenarios S2/S3, and channel roles in detectors
 
-Status: **proposed** (2026-11-15). No code yet. Needed before hypothesis RQ1 can be tested.
+Status: **accepted** (2026-11-15; owner chose "continue recommended"). Implemented in steps S-01, S-02,
+S-21, D-01, V-03; see the implementation notes at the end.
 
 ## Context
 RQ1 asks whether conditioning relation baselines on observed context reduces false alarms at
@@ -44,3 +45,17 @@ Leakage check: the context channel must not be predictive of fault labels in S3a
 - Number of modes and whether a continuous context (load) is needed for E5 across domains.
 - Whether mode-dependent mean shifts make the scenario trivial for single-channel detectors (to be
   checked like E0b for S1).
+
+## Implementation notes (2026-11-15)
+- The context channel jumps at the switch step; the process follows by a linear blend of the old and
+  the new mode over `transition_steps` (0: at once). Blends of correlation matrices stay valid
+  correlation matrices.
+- Faults are defined **relative to the mode in force** (`fault_delta`, default -0.5), see protocol
+  amendment A5; absolute faults let a static detector separate fault from regime by size.
+- Scenarios without context keep their scenario hash and their data bit for bit (golden hashes).
+- `DetectorFactory` takes the channel declarations; context channels are never alarm subjects.
+- FAR-RC counts false episodes in `[t, t + tolerance]` after each regime change, averaged. It is only
+  informative at a deployable operating point (amendment A5b), because an oracle threshold removes
+  the false alarms by construction.
+- Not done yet: the VARX and M3 detectors, calibration runs and the calibrated operating point
+  (backlog D-03, D-02, S-22, V-18).

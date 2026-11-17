@@ -62,3 +62,8 @@ Recall is pooled over 60 true relation changes (2 per run); the interval is a 95
 ## Not shown
 No claim about the candidate method, about regime changes, missing data, drift, other domains or real
 data. Seeds 1 to 10 had been seen in exploration (protocol A1).
+
+## Reproduction note (2026-11-15)
+After the role-aware detector refactor (ADR-0013, step D-01) the experiment was run again. All
+numbers in this document are unchanged; only the recorded code revision differs (see
+`experiments/e0_e1/results/manifest.json`).

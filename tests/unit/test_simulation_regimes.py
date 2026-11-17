@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 
 import numpy as np
 import pytest
@@ -31,6 +32,7 @@ from tsi.shared.domain.model import ChannelRole, ValueType
 SIM = Simulator()
 
 # Golden hashes for seed 1 (see the note in test_simulation.py about NumPy versions).
+# S3a and S3b changed once, when faults became relative to the mode (protocol amendment A5).
 GOLDEN = {
     "S2": (
         "7cb57278b71e06e964916631a0087e1d0fbb2155b9a1678267e8c3dca58c21e4",
@@ -41,12 +43,12 @@ GOLDEN = {
         "46197cdf4a81fbdd35a9e73e9267988ad19f3b45e8e08c62303d54106f20e958",
     ),
     "S3a": (
-        "52ffa8a28398e2d950f5d20fb25d768c9832e2e49ffc02c26f132fb7963b278e",
-        "62e6807b28e0531ad6844caf1329ab5fe2535a0be9c886cb77120da82fdf5f6c",
+        "4a1a15219a2ca7e49e8587fd9b3a71e45874af79236f2be37e5546fa9a0bdf63",
+        "b8be201d3bbbb7d1a0aeede90b433ada83b9a29490fcfdf05f71d056965501d4",
     ),
     "S3b": (
-        "120d0d0bb26e8ac3f3fdf2ce138f9b721c89acbf0aaab2620421b57b0fd002ce",
-        "58281db21303d3ddc91ab8733253b78cd555a9f5ec30e46fa71737d5bb057339",
+        "2730f8aa30b1f32c96fdb8f6f8ae38f7cc6b76b38ca85e59c39ac2cbf93307e7",
+        "9f5e489113b6248dbd780f25b4f8cacee3b662335b6d09d7abe094a4c1616f9a",
     ),
 }
 
@@ -210,6 +212,19 @@ class TestScenarioDefinitions:
         for fault in truth.relation_faults:
             delays = [fault.start_step - s for s in switches if fault.start_step >= s]
             assert 50 <= min(delays) <= 150
+
+    @pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
+    @pytest.mark.parametrize("factory", [s3a_faults_in_stable_regimes, s3b_fault_at_regime_change])
+    def test_faults_are_a_fixed_step_away_from_the_correlation_of_the_mode_in_force(
+        self, seed: int, factory: Callable[..., ScenarioSpec]
+    ) -> None:
+        for fault in SIM.ground_truth(factory(seed)).relation_faults:
+            assert fault.rho_after - fault.rho_before == pytest.approx(-0.5)
+            assert fault.rho_before in (pytest.approx(0.8), pytest.approx(0.2))
+        regime_gap = 0.8 - 0.2
+        assert (
+            0.5 < regime_gap
+        )  # a static reference cannot separate fault from regime by size alone
 
     def test_faults_and_regime_changes_are_kept_apart_in_the_ground_truth(self) -> None:
         truth = SIM.ground_truth(s3b_fault_at_regime_change(1))

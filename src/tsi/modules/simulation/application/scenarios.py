@@ -115,9 +115,14 @@ def _regime_spec(
     mean_shift: float,
     fault_pairs_and_starts: tuple[tuple[int, int], ...] = (),
     fault_duration: int = 300,
-    fault_rho: float = -0.5,
+    fault_delta: float = -0.5,
 ) -> ScenarioSpec:
-    """Two operating modes that alternate (mode 0, 1, 0, ...); faults, if any, act on top."""
+    """Two operating modes that alternate (mode 0, 1, 0, ...); faults, if any, act on top.
+
+    A fault changes the pair's correlation by ``fault_delta`` **relative to the correlation of
+    the mode in force**: its size does not depend on the regime and, with the defaults, is smaller
+    than the difference between the two regimes (0.5 against 0.6).
+    """
     modes = (
         ModeSpec(relations=_paired_relations(n_entities, base_rho)),
         ModeSpec(relations=_paired_relations(n_entities, mode1_rho), mean_shift=mean_shift),
@@ -126,13 +131,24 @@ def _regime_spec(
         ContextSwitchSpec(step=step, mode=(k + 1) % 2, transition_steps=transition_steps)
         for k, step in enumerate(regime_switch_steps(seed, n_steps, n_switches))
     )
+    switch_steps = [sw.step for sw in switches]
+
+    def faulty_rho(start: int) -> float:
+        mode = (
+            sum(step <= start for step in switch_steps) % 2
+        )  # mode 0, 1, 0, ... after each switch
+        rho = (base_rho, mode1_rho)[mode] + fault_delta
+        if not -1.0 < rho < 1.0:
+            raise ValueError("the fault would push a correlation outside (-1, 1)")
+        return rho
+
     changes = tuple(
         RelationChangeSpec(
             a=2 * pair,
             b=2 * pair + 1,
             start_step=start,
             end_step=start + fault_duration,
-            rho=fault_rho,
+            rho=faulty_rho(start),
         )
         for pair, start in fault_pairs_and_starts
     )

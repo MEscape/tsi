@@ -9,6 +9,9 @@ No point adjustment: an alarm never earns credit for time steps other than its o
 * Alarms on the same target closer together than ``merge_gap`` form one **episode**.
 * An episode is **false** unless its first alarm lies in ``[start, end + tolerance]`` of a
   matching event. ``far_per_1000`` counts false episodes per 1000 steps of the run.
+* ``far_rc`` (false alarms per regime change): the number of false episodes whose first alarm lies
+  in ``[t, t + tolerance]`` after a legitimate regime change at step ``t``, averaged over the
+  regime changes of the run.
 * Matching ``mode``: ``strict`` needs the same relation (or the same channel's entity); ``lenient``
   accepts any alarm that involves one of the event's entities. Lenient mode exists for check E0b,
   where even a detector that cannot name relations gets the benefit of the doubt.
@@ -56,6 +59,9 @@ class Metrics:
     f1: float | None
     far_per_1000: float
     median_delay: float | None
+    #: False episodes per legitimate regime change within the tolerance window after it; ``None``
+    #: when the run has no regime change.
+    far_rc: float | None = None
 
 
 class AlarmTable:
@@ -98,6 +104,7 @@ def compute_metrics(
     merge_gap: int,
     mode: Mode,
     threshold: float,
+    regime_steps: Sequence[int] = (),
 ) -> Metrics:
     match = table.match_matrix(events, mode)
     kept = table.scores >= threshold
@@ -118,6 +125,7 @@ def compute_metrics(
             delays.append(int(table.steps[in_window].min()) - event.start)
 
     n_episodes = n_false = 0
+    false_firsts: list[int] = []
     for t in range(len(table.targets)):
         steps = table.steps[kept & (table.target_index == t)]
         if steps.size == 0:
@@ -129,6 +137,7 @@ def compute_metrics(
             if match[t, e]:
                 is_true |= (firsts >= event.start) & (firsts <= event.end + tolerance)
         n_false += int((~is_true).sum())
+        false_firsts.extend(int(f) for f in firsts[~is_true])
 
     n_events, n_detected = len(events), len(delays)
     recall = n_detected / n_events if n_events else None
@@ -150,6 +159,13 @@ def compute_metrics(
         f1=f1,
         far_per_1000=n_false / n_steps * 1000.0,
         median_delay=float(np.median(delays)) if delays else None,
+        far_rc=(
+            float(
+                np.mean([sum(r <= f <= r + tolerance for f in false_firsts) for r in regime_steps])
+            )
+            if regime_steps
+            else None
+        ),
     )
 
 
@@ -162,6 +178,7 @@ def at_matched_far(
     mode: Mode,
     target_far: float,
     n_candidates: int = 40,
+    regime_steps: Sequence[int] = (),
 ) -> Metrics:
     """Metrics at the lowest candidate threshold whose false-alarm rate is at most ``target_far``.
 
@@ -174,9 +191,13 @@ def at_matched_far(
         quantiles = np.quantile(table.scores, np.linspace(0.0, 1.0, n_candidates))
         candidates = sorted({float(q) for q in quantiles})
     candidates.append(float("inf"))
-    metrics = compute_metrics(table, events, n_steps, tolerance, merge_gap, mode, candidates[0])
+    metrics = compute_metrics(
+        table, events, n_steps, tolerance, merge_gap, mode, candidates[0], regime_steps
+    )
     for threshold in candidates:
-        metrics = compute_metrics(table, events, n_steps, tolerance, merge_gap, mode, threshold)
+        metrics = compute_metrics(
+            table, events, n_steps, tolerance, merge_gap, mode, threshold, regime_steps
+        )
         if metrics.far_per_1000 <= target_far:
             break
     return metrics

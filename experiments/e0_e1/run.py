@@ -68,20 +68,20 @@ def fmt(value: float | None, digits: int = 2) -> str:
     return "-" if value is None else f"{value:.{digits}f}"
 
 
-def main() -> None:
+def main(seeds: range = SEEDS, out: Path | None = None) -> None:
     settings = ExperimentSettings()
     factories = baseline_factories()
     runner = make_runner()
     simulator = make_simulator()
-    ids = {name: factory().detector_id for name, factory in factories.items()}
+    ids = {name: factory(()).detector_id for name, factory in factories.items()}
 
-    s1_runs = [runner.run(s1_relation_change(s), list(factories.values()), settings) for s in SEEDS]
-    s0_runs = [runner.run(s0_value_anomalies(s), list(factories.values()), settings) for s in SEEDS]
+    s1_runs = [runner.run(s1_relation_change(s), list(factories.values()), settings) for s in seeds]
+    s0_runs = [runner.run(s0_value_anomalies(s), list(factories.values()), settings) for s in seeds]
 
     leakage = {
         name: [
             problem
-            for s in SEEDS
+            for s in seeds
             for problem in identifier_invariance(
                 factory, simulator.generate(s1_relation_change(s)), s
             )
@@ -90,7 +90,7 @@ def main() -> None:
     }
     metadata_ok = all(
         metadata_is_label_free(simulator.generate(make(s)))
-        for s in SEEDS
+        for s in seeds
         for make in (s0_value_anomalies, s1_relation_change)
     )
 
@@ -101,7 +101,7 @@ def main() -> None:
         settings=settings,
         runs=tuple(s1_runs + s0_runs),
     )
-    out = HERE / "results"
+    out = out if out is not None else HERE / "results"
     out.mkdir(exist_ok=True)
     (out / "manifest.json").write_text(manifest.model_dump_json(indent=1), encoding="utf-8")
 

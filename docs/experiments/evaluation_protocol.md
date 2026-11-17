@@ -122,6 +122,27 @@ Primary metric for ranking: localisation F1; secondary: FAR-RC, delay, calibrati
   (amendment) RQ1 confirms an established multimode-monitoring principle. A supported RQ1 is not a
   novelty claim; an unsupported RQ1 is surprising and must first trigger an inspection of the simulator
   (S2 and S3 definitions, mode structure) before any statement about the method.
+- 2026-11-15, **before any registered S2 or S3 run** (A5): two design corrections found by an exploratory
+  probe.
+  *Disclosure of the probe:* I ran the four baselines on S2, S3a and S3b (seeds 1 to 10) at the oracle
+  matched-false-alarm operating point, with faults defined as an absolute correlation of -0.5. Results:
+  false alarms per regime change were about 0 for M2r (the oracle threshold removes them), and M2r found
+  20 of 20 faults on S3a, because such a fault is larger than the difference between the regimes (0.8
+  against 0.2), so a static detector can separate them by threshold alone. These runs were exploratory,
+  not registered.
+  (a) *Faults are relative:* a fault changes the pair's correlation by -0.5 relative to the correlation
+  of the mode in force (`fault_delta`), so with the defaults it is smaller than the regime gap (0.5
+  against 0.6). The factories of S3a and S3b now do this.
+  (b) *Operating point for RQ1, RQ1b and RQ3:* each detector's threshold is **fixed on calibration runs**
+  and then applied unchanged on the evaluation seeds. Calibration runs are clean stationary systems
+  (no faults, no regime changes) of 4,000 steps on seeds 101 to 110, disjoint from the evaluation seeds:
+  C0 with the mode-0 structure and C1 with the mode-1 structure. The threshold is the lowest of 40 score
+  quantiles with at most 1 false episode per 1,000 steps pooled over the calibration runs. Static
+  baselines (M2, M2r, VARX without mode information) are calibrated on C0 only, because they are fitted
+  on the start of the run, which is in mode 0; mode-aware detectors (M3) on C0 and C1. This is
+  deployable, unlike the oracle choice, and makes FAR-RC and recall comparable. The oracle matched-FAR
+  point remains as a secondary report. E0, E0b and E1 are unaffected.
+  (c) The criteria of section 5 for RQ1, RQ1b and RQ3 are evaluated at this operating point.
 - Simulator limits that bound the claims of S1 to S3 are in ADR-0012.
 
 Each future amendment is listed here with date, reason and whether any run preceded it.

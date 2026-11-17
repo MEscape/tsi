@@ -79,6 +79,7 @@ def _operating_point(mode: Mode, metrics: Metrics) -> OperatingPoint:
         f1=metrics.f1,
         far_per_1000=metrics.far_per_1000,
         median_delay_steps=metrics.median_delay,
+        far_rc=metrics.far_rc,
     )
 
 
@@ -94,9 +95,9 @@ class ExperimentRunner:
         settings: ExperimentSettings,
     ) -> RunResult:
         run = self._generator.generate(spec)
-        events = truth_events(
-            self._truth.ground_truth(spec), {c.id: c.entity_id for c in run.channels}
-        )
+        truth = self._truth.ground_truth(spec)
+        events = truth_events(truth, {c.id: c.entity_id for c in run.channels})
+        regime_steps = [change.step for change in truth.regime_changes]
         channel_entity = {c.id: c.entity_id for c in run.channels}
         results = []
         for factory in factories:
@@ -115,6 +116,7 @@ class ExperimentRunner:
                         mode,
                         settings.target_far_per_1000,
                         settings.threshold_candidates,
+                        regime_steps,
                     ),
                 )
                 for mode in ("strict", "lenient")
@@ -134,5 +136,6 @@ class ExperimentRunner:
             seed=spec.seed,
             n_steps=run.observations.n_rows,
             n_true_events=len(events),
+            n_regime_changes=len(regime_steps),
             results=tuple(results),
         )
