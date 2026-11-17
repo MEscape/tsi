@@ -32,7 +32,7 @@ referenced from ADRs, commits and results.
 | Detectors | M0 EWMA z-score; M1 rolling correlation; M2 static VAR coefficients; M2r static VAR residual correlation. All streaming, causal, chunk-invariant, role-aware (context channels never alarm). |
 | Evaluation | Event-level delay-aware metrics, matched-false-alarm operating points, runner, leakage checks, manifests. Protocol v1.0 + amendments A1, A2, A3. |
 | Results so far | E0 pass; E0b pass at the boundary (consistent with chance); S1 baseline picture: M2r 59/60, M1 26/60, M0 and M2 none. Exploratory only (not registered): at a calibrated threshold the static M2r false-alarms about 2.7 times per regime change on S2 while still finding all S3 faults; the experiment now discriminates. **No hypothesis (RQ1 to RQ3) has been tested.** |
-| Tests | 297 pass; tooling `uv` with `uv.lock` (ADR-0006); git history from 2026-11-15. |
+| Tests | 293 pass; tooling `uv` with `uv.lock` (ADR-0006); git history from 2026-11-15. |
 | Research coverage | 8 of 24 areas partly covered, 16 not researched. Prior art read in depth: CHASM (large part); others abstract or extract level. |
 | Not done | VARX comparator and M3, calibration runs and the calibrated operating point, RQ1 experiment, profiles, public datasets, CI. |
 
