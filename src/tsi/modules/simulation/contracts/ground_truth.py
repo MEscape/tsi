@@ -50,11 +50,23 @@ class ValueAnomaly(_Frozen):
     magnitude: float
 
 
+class RegimeChange(_Frozen):
+    """A **legitimate** change of operating mode (never a fault). The context reports the new mode
+    from ``step``; the process follows over ``transition_steps`` steps."""
+
+    step: int
+    time: datetime
+    from_mode: int
+    to_mode: int
+    transition_steps: int
+
+
 class GroundTruth(_Frozen):
     scenario_hash: str
     initial_relations: tuple[TrueRelation, ...]
     relation_faults: tuple[RelationFault, ...]
     value_anomalies: tuple[ValueAnomaly, ...]
+    regime_changes: tuple[RegimeChange, ...] = ()
 
 
 class GroundTruthProvider(Protocol):

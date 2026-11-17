@@ -13,6 +13,7 @@ import numpy as np
 
 from tsi.modules.simulation.contracts.ground_truth import (
     GroundTruth,
+    RegimeChange,
     RelationFault,
     TrueRelation,
     ValueAnomaly,
@@ -22,6 +23,7 @@ from tsi.modules.simulation.contracts.scenario import ScenarioSpec
 from tsi.modules.simulation.domain import generator
 from tsi.shared.domain.model import (
     Channel,
+    ChannelRole,
     Entity,
     ObservationBatch,
     ObservationStatus,
@@ -33,10 +35,18 @@ from tsi.shared.domain.model import (
 #: Entity kind used by the generic profile; real profiles bring their own kinds.
 GENERIC_KIND = "generic"
 
+#: Entity and channel of the operating-mode context (ADR-0013).
+CONTEXT_ENTITY = "ctx"
+CONTEXT_CHANNEL = "ctx.mode"
+
 
 def scenario_hash(spec: ScenarioSpec) -> str:
     """Stable identity of a scenario specification (canonical JSON, SHA-256)."""
-    canonical = json.dumps(spec.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    dumped = spec.model_dump(mode="json")
+    if dumped["context"] is None:
+        # Scenarios without context keep the hash they had before ``context`` existed.
+        del dumped["context"]
+    canonical = json.dumps(dumped, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
@@ -48,8 +58,20 @@ def channel_id(index: int) -> str:
     return f"e{index}.value"
 
 
+def _modes(spec: ScenarioSpec) -> tuple[generator.Mode, ...]:
+    if spec.context is None:
+        return ()
+    return tuple(
+        generator.Mode(
+            relations=tuple((r.a, r.b, r.rho) for r in mode.relations), mean_shift=mode.mean_shift
+        )
+        for mode in spec.context.modes
+    )
+
+
 def _params(spec: ScenarioSpec) -> generator.GeneratorParams:
     steps = spec.n_steps
+    context = spec.context
     return generator.GeneratorParams(
         seed=spec.seed,
         n_entities=spec.n_entities,
@@ -78,6 +100,12 @@ def _params(spec: ScenarioSpec) -> generator.GeneratorParams:
             )
             for s in spec.level_shifts
         ),
+        modes=_modes(spec),
+        initial_mode=context.initial_mode if context else 0,
+        switches=tuple(
+            generator.Switch(step=w.step, mode=w.mode, transition=w.transition_steps)
+            for w in (context.switches if context else ())
+        ),
     )
 
 
@@ -94,11 +122,35 @@ class Simulator:
         n = spec.n_entities
         start = np.datetime64(spec.start.replace(tzinfo=None), "ns")
         times = start + np.arange(spec.n_steps) * np.timedelta64(spec.step_seconds, "s")
+        channel_ids = [channel_id(i) for i in range(n)]
+        channels = [
+            Channel(id=channel_id(i), entity_id=entity_id(i), value_type=ValueType.NUMERIC)
+            for i in range(n)
+        ]
+        entities = [Entity(id=entity_id(i), kind=GENERIC_KIND) for i in range(n)]
+        values = output.values
+        if output.context is not None:
+            values = np.column_stack([values, output.context])
+            channel_ids.append(CONTEXT_CHANNEL)
+            channels.append(
+                Channel(
+                    id=CONTEXT_CHANNEL,
+                    entity_id=CONTEXT_ENTITY,
+                    value_type=ValueType.CATEGORICAL,
+                    role=ChannelRole.CONTEXT,
+                )
+            )
+            entities.append(Entity(id=CONTEXT_ENTITY, kind=GENERIC_KIND))
         batch = ObservationBatch(
-            channel_ids=tuple(channel_id(i) for i in range(n)),
+            channel_ids=tuple(channel_ids),
             times=times,
-            values=output.values,
-            status=np.full(output.values.shape, ObservationStatus.OK, dtype=np.uint8),
+            values=values,
+            status=np.full(values.shape, ObservationStatus.OK, dtype=np.uint8),
+        )
+        declared_pairs = (
+            spec.context.modes[spec.context.initial_mode].relations
+            if spec.context is not None
+            else spec.relations
         )
         declared = (
             tuple(
@@ -109,18 +161,15 @@ class Simulator:
                     directed=False,
                     origin=RelationOrigin.DECLARED,
                 )
-                for r in spec.relations
+                for r in declared_pairs
             )
             if spec.declare_topology
             else ()
         )
         return ObservationRun(
             scenario_hash=scenario_hash(spec),
-            entities=tuple(Entity(id=entity_id(i), kind=GENERIC_KIND) for i in range(n)),
-            channels=tuple(
-                Channel(id=channel_id(i), entity_id=entity_id(i), value_type=ValueType.NUMERIC)
-                for i in range(n)
-            ),
+            entities=tuple(entities),
+            channels=tuple(channels),
             declared_relations=declared,
             observations=batch,
         )
@@ -135,7 +184,11 @@ class Simulator:
             scenario_hash=scenario_hash(spec),
             initial_relations=tuple(
                 TrueRelation(entity_a=entity_id(r.a), entity_b=entity_id(r.b), rho=r.rho)
-                for r in spec.relations
+                for r in (
+                    spec.context.modes[spec.context.initial_mode].relations
+                    if spec.context is not None
+                    else spec.relations
+                )
             ),
             relation_faults=tuple(
                 RelationFault(
@@ -149,6 +202,16 @@ class Simulator:
                     rho_after=c.rho_after,
                 )
                 for c in output.applied_changes
+            ),
+            regime_changes=tuple(
+                RegimeChange(
+                    step=w.step,
+                    time=at(w.step),
+                    from_mode=w.from_mode,
+                    to_mode=w.to_mode,
+                    transition_steps=w.transition,
+                )
+                for w in output.applied_switches
             ),
             value_anomalies=(
                 *(

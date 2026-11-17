@@ -50,6 +50,25 @@ class LevelShift:
 
 
 @dataclass(frozen=True)
+class Mode:
+    """An operating mode: the correlation structure of the signals and a mean shift in standard
+    deviations applied to every signal."""
+
+    relations: tuple[tuple[int, int, float], ...]
+    mean_shift: float = 0.0
+
+
+@dataclass(frozen=True)
+class Switch:
+    """From ``step`` the context reports ``mode``; the process follows over ``transition`` steps
+    (0 means at once) by a linear blend of the old and the new mode."""
+
+    step: int
+    mode: int
+    transition: int = 0
+
+
+@dataclass(frozen=True)
 class GeneratorParams:
     seed: int
     n_entities: int
@@ -61,6 +80,9 @@ class GeneratorParams:
     changes: tuple[CorrelationChange, ...] = ()
     spikes: tuple[Spike, ...] = ()
     level_shifts: tuple[LevelShift, ...] = ()
+    modes: tuple[Mode, ...] = ()
+    initial_mode: int = 0
+    switches: tuple[Switch, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -74,24 +96,58 @@ class AppliedChange:
 
 
 @dataclass(frozen=True)
+class AppliedSwitch:
+    step: int
+    from_mode: int
+    to_mode: int
+    transition: int
+
+
+@dataclass(frozen=True)
 class SimulationOutput:
     values: npt.NDArray[np.float64]  # shape (n_steps, n_entities)
     applied_changes: tuple[AppliedChange, ...]
+    #: Mode reported by the context at every step; ``None`` when the scenario has no context.
+    context: npt.NDArray[np.float64] | None = None
+    applied_switches: tuple[AppliedSwitch, ...] = ()
+
+
+def _pairs_matrix(n: int, relations: Sequence[tuple[int, int, float]]) -> npt.NDArray[np.float64]:
+    matrix = np.eye(n)
+    for a, b, rho in relations:
+        matrix[a, b] = matrix[b, a] = rho
+    return matrix
+
+
+def _mode_weights(params: GeneratorParams, step: int) -> dict[int, float]:
+    """How much of each mode's structure is in force at ``step`` (weights sum to one)."""
+    previous, current, since, ramp = params.initial_mode, params.initial_mode, 0, 0
+    for switch in params.switches:
+        if switch.step > step:
+            break
+        previous, current, since, ramp = current, switch.mode, switch.step, switch.transition
+    if ramp > 0 and previous != current:
+        share = min(1.0, (step - since + 1) / ramp)
+        return {previous: 1.0 - share, current: share} if share < 1.0 else {current: 1.0}
+    return {current: 1.0}
 
 
 def _correlation_matrix(
-    n: int,
-    base: Sequence[tuple[int, int, float]],
-    changes: Sequence[CorrelationChange],
-    step: int,
+    params: GeneratorParams, step: int, with_changes: bool = True
 ) -> npt.NDArray[np.float64]:
-    """The correlation matrix in force at ``step`` (later changes override earlier ones)."""
-    matrix = np.eye(n)
-    for a, b, rho in base:
-        matrix[a, b] = matrix[b, a] = rho
-    for change in changes:
-        if change.start <= step < change.end:
-            matrix[change.a, change.b] = matrix[change.b, change.a] = change.rho
+    """The correlation matrix in force at ``step``: the (blended) mode structure, then faults on
+    top (later faults override earlier ones)."""
+    n = params.n_entities
+    if params.modes:
+        matrix = np.zeros((n, n))
+        for mode, weight in _mode_weights(params, step).items():
+            matrix += weight * _pairs_matrix(n, params.modes[mode].relations)
+    else:
+        matrix = _pairs_matrix(n, params.base_correlations)
+    if with_changes:
+        for change in params.changes:
+            if change.start <= step < change.end:
+                matrix[change.a, change.b] = matrix[change.b, change.a] = change.rho
     return matrix
 
 
@@ -121,11 +177,15 @@ def simulate(params: GeneratorParams) -> SimulationOutput:
     boundaries = {0, steps}
     for change in params.changes:
         boundaries.update({change.start, min(change.end, steps)})
+    for switch in params.switches:
+        # Every step of a ramp has its own blend, so each gets its own segment.
+        boundaries.update(
+            min(t, steps) for t in range(switch.step, switch.step + switch.transition + 1)
+        )
     cuts = sorted(boundaries)
     eps = np.empty((steps, n))
     for start, end in pairwise(cuts):
-        matrix = _correlation_matrix(n, params.base_correlations, params.changes, start)
-        eps[start:end] = z[start:end] @ _cholesky(matrix).T
+        eps[start:end] = z[start:end] @ _cholesky(_correlation_matrix(params, start)).T
 
     x = np.empty((steps, n))
     x[0] = eps[0]
@@ -139,6 +199,25 @@ def simulate(params: GeneratorParams) -> SimulationOutput:
     )
     values = means[None, :] + scales[None, :] * (x + seasonal)
 
+    context: npt.NDArray[np.float64] | None = None
+    applied_switches: list[AppliedSwitch] = []
+    if params.modes:
+        mode_shift = np.array(
+            [
+                sum(w * params.modes[m].mean_shift for m, w in _mode_weights(params, t).items())
+                for t in range(steps)
+            ]
+        )
+        values = values + scales[None, :] * mode_shift[:, None]
+        context = np.full(steps, float(params.initial_mode))
+        current = params.initial_mode
+        for switch in params.switches:
+            context[switch.step :] = float(switch.mode)
+            applied_switches.append(
+                AppliedSwitch(switch.step, current, switch.mode, switch.transition)
+            )
+            current = switch.mode
+
     for spike in params.spikes:
         values[spike.step, spike.entity] += spike.magnitude * scales[spike.entity]
     for shift in params.level_shifts:
@@ -151,14 +230,17 @@ def simulate(params: GeneratorParams) -> SimulationOutput:
             start=change.start,
             end=change.end,
             rho_before=float(
-                _correlation_matrix(n, params.base_correlations, params.changes, change.start - 1)[
-                    change.a, change.b
-                ]
+                _correlation_matrix(params, change.start - 1)[change.a, change.b]
                 if change.start > 0
-                else _correlation_matrix(n, params.base_correlations, (), 0)[change.a, change.b]
+                else _correlation_matrix(params, 0, with_changes=False)[change.a, change.b]
             ),
             rho_after=change.rho,
         )
         for change in params.changes
     )
-    return SimulationOutput(values=values, applied_changes=applied)
+    return SimulationOutput(
+        values=values,
+        applied_changes=applied,
+        context=context,
+        applied_switches=tuple(applied_switches),
+    )

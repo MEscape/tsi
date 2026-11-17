@@ -76,6 +76,32 @@ class LevelShiftSpec(_Frozen):
         return self
 
 
+class ModeSpec(_Frozen):
+    """An operating mode: the correlations of the signal pairs while it is in force and an optional
+    mean shift (in standard deviations) of every signal."""
+
+    relations: tuple[RelationSpec, ...] = ()
+    mean_shift: float = 0.0
+
+
+class ContextSwitchSpec(_Frozen):
+    """From ``step`` the context reports ``mode``. The process follows over ``transition_steps``
+    steps (0: at once) by a linear blend of the old and the new structure, so the context signal
+    jumps while the system changes gradually."""
+
+    step: int = Field(ge=0)
+    mode: int = Field(ge=0)
+    transition_steps: int = Field(default=0, ge=0)
+
+
+class ContextSpec(_Frozen):
+    """Legitimate operating-mode changes. They are never faults (ADR-0013)."""
+
+    modes: tuple[ModeSpec, ...] = Field(min_length=2)
+    initial_mode: int = Field(default=0, ge=0)
+    switches: tuple[ContextSwitchSpec, ...] = ()
+
+
 class ScenarioSpec(_Frozen):
     """Everything needed to regenerate a scenario bit for bit (together with the library lock)."""
 
@@ -92,6 +118,9 @@ class ScenarioSpec(_Frozen):
     relation_changes: tuple[RelationChangeSpec, ...] = ()
     spikes: tuple[SpikeSpec, ...] = ()
     level_shifts: tuple[LevelShiftSpec, ...] = ()
+    #: Operating modes with a context channel. When set, ``relations`` must be empty: each mode
+    #: carries its own structure.
+    context: ContextSpec | None = None
     #: When true the true initial relations are handed to detectors as declared topology.
     declare_topology: bool = False
 
@@ -124,4 +153,33 @@ class ScenarioSpec(_Frozen):
         pairs = [frozenset((r.a, r.b)) for r in self.relations]
         if len(set(pairs)) != len(pairs):
             raise ValueError("each pair of entities may appear only once in relations")
+        if self.context is not None:
+            self._check_context(self.context)
         return self
+
+    def _check_context(self, context: ContextSpec) -> None:
+        if self.relations:
+            raise ValueError(
+                "with a context, relations belong to the modes; relations must be empty"
+            )
+        n_modes = len(context.modes)
+        if context.initial_mode >= n_modes:
+            raise ValueError("initial_mode refers to a mode that does not exist")
+        for mode in context.modes:
+            pairs = [frozenset((r.a, r.b)) for r in mode.relations]
+            if len(set(pairs)) != len(pairs):
+                raise ValueError("each pair may appear only once per mode")
+            if any(max(r.a, r.b) >= self.n_entities for r in mode.relations):
+                raise ValueError("a mode refers to an entity index out of range")
+        previous_mode, previous_end = context.initial_mode, -1
+        for switch in context.switches:
+            if switch.mode >= n_modes:
+                raise ValueError("a switch refers to a mode that does not exist")
+            if switch.mode == previous_mode:
+                raise ValueError("a switch must change the mode")
+            if switch.step >= self.n_steps:
+                raise ValueError("a switch lies outside the run")
+            if switch.step <= previous_end:
+                raise ValueError("switches must be in order and must not overlap a transition")
+            previous_mode = switch.mode
+            previous_end = switch.step + max(switch.transition_steps - 1, 0)

@@ -5,7 +5,10 @@
 
 from tsi.modules.simulation.contracts.observations import ObservationRun, ScenarioGenerator
 from tsi.modules.simulation.contracts.scenario import (
+    ContextSpec,
+    ContextSwitchSpec,
     LevelShiftSpec,
+    ModeSpec,
     RelationChangeSpec,
     RelationSpec,
     ScenarioSpec,
@@ -13,7 +16,10 @@ from tsi.modules.simulation.contracts.scenario import (
 )
 
 __all__ = [
+    "ContextSpec",
+    "ContextSwitchSpec",
     "LevelShiftSpec",
+    "ModeSpec",
     "ObservationRun",
     "RelationChangeSpec",
     "RelationSpec",
