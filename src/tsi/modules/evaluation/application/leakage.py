@@ -5,6 +5,8 @@ See docs/experiments/evaluation_protocol.md.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from tsi.modules.detection.contracts import Alarm
@@ -32,18 +34,23 @@ def identifier_invariance(
     renamed = ObservationBatch(new_ids, batch.times, batch.values[:, order], batch.status[:, order])
     back = {new_ids[j]: batch.channel_ids[order[j]] for j in range(batch.n_channels)}
 
-    original = _signature(feed(factory(), run, chunk_rows))
+    original = _signature(feed(factory(run.channels), run, chunk_rows))
+    declared = {channel.id: channel for channel in run.channels}
+    shuffled_channels = tuple(
+        replace(declared[batch.channel_ids[order[j]]], id=new_ids[j])
+        for j in range(batch.n_channels)
+    )
     shuffled_run = ObservationRun(
         scenario_hash=run.scenario_hash,
         entities=run.entities,
-        channels=run.channels,
+        channels=shuffled_channels,
         declared_relations=run.declared_relations,
         observations=renamed,
     )
     mapped = {
         (step, kind, frozenset(back[c] for c in channels)): score
         for (step, kind, channels), score in _signature(
-            feed(factory(), shuffled_run, chunk_rows)
+            feed(factory(shuffled_channels), shuffled_run, chunk_rows)
         ).items()
     }
 

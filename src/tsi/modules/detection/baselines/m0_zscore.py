@@ -7,13 +7,14 @@ Not implemented here: the seasonal-naive residual variant listed in the protocol
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 
 import numpy as np
 import numpy.typing as npt
 
 from tsi.modules.detection.baselines._base import Hit, StreamingDetector
+from tsi.shared.domain.model import Channel
 
 
 @dataclass(frozen=True)
@@ -24,8 +25,10 @@ class ZScoreConfig:
 
 
 class ChannelZScore(StreamingDetector):
-    def __init__(self, config: ZScoreConfig | None = None) -> None:
-        super().__init__("m0-ewma-zscore")
+    def __init__(
+        self, config: ZScoreConfig | None = None, channels: Sequence[Channel] = ()
+    ) -> None:
+        super().__init__("m0-ewma-zscore", channels)
         self._config = config or ZScoreConfig()
         if not 0.0 < self._config.alpha < 1.0:
             raise ValueError("alpha must be in (0, 1)")
@@ -41,7 +44,9 @@ class ChannelZScore(StreamingDetector):
         self._var = np.ones(n_channels)
         self._valid = np.zeros(n_channels, dtype=np.int64)
 
-    def _process_row(self, step: int, row: npt.NDArray[np.float64]) -> Iterable[Hit]:
+    def _process_row(
+        self, step: int, row: npt.NDArray[np.float64], context: npt.NDArray[np.float64]
+    ) -> Iterable[Hit]:
         config = self._config
         hits: list[Hit] = []
         for channel in np.flatnonzero(~np.isnan(row)):

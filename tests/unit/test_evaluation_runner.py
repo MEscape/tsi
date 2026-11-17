@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 
 import pytest
 
@@ -15,6 +16,7 @@ from tsi.modules.evaluation.application.leakage import (
 from tsi.modules.evaluation.application.runner import config_hash
 from tsi.modules.evaluation.contracts import ExperimentSettings, RunManifest
 from tsi.modules.simulation.application.scenarios import s0_value_anomalies, s1_relation_change
+from tsi.shared.domain.model import Channel
 
 FACTORIES = baseline_factories()
 SETTINGS = ExperimentSettings()
@@ -22,7 +24,7 @@ RUNNER = make_runner()
 
 
 def result_for(run_result, name: str):  # type: ignore[no-untyped-def]
-    detector_id = FACTORIES[name]().detector_id
+    detector_id = FACTORIES[name](()).detector_id
     return next(r for r in run_result.results if r.detector_id == detector_id)
 
 
@@ -108,8 +110,8 @@ class TestLeakageChecks:
         class Peeking:
             """Alarms on the channel whose name sorts first: reads meaning out of identifiers."""
 
-            def __init__(self) -> None:
-                self._inner = FACTORIES["m0"]()
+            def __init__(self, channels: Sequence[Channel] = ()) -> None:
+                self._inner = FACTORIES["m0"](channels)
 
             @property
             def detector_id(self) -> str:

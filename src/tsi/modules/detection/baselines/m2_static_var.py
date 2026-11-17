@@ -15,7 +15,7 @@ Rows containing NaN are left out; evaluation is skipped while the needed windows
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from typing import Literal
 
@@ -30,6 +30,7 @@ from tsi.modules.detection.domain.rolling import (
     fit_var1,
     var1_residuals,
 )
+from tsi.shared.domain.model import Channel
 
 Variant = Literal["coefficient", "residual"]
 
@@ -46,10 +47,12 @@ class StaticVarConfig:
 
 
 class StaticVarDeviation(StreamingDetector):
-    def __init__(self, config: StaticVarConfig | None = None) -> None:
+    def __init__(
+        self, config: StaticVarConfig | None = None, channels: Sequence[Channel] = ()
+    ) -> None:
         self._config = config or StaticVarConfig()
         ids = {"coefficient": "m2-var-coefficient", "residual": "m2r-var-residual"}
-        super().__init__(ids[self._config.variant])
+        super().__init__(ids[self._config.variant], channels)
         self._train = np.empty((0, 0))
         self._n_train = 0
         self._buffer: RowBuffer | None = None
@@ -76,7 +79,9 @@ class StaticVarDeviation(StreamingDetector):
             if self._reference_corr is None:
                 raise ValueError("the training prefix gives no usable residual correlation")
 
-    def _process_row(self, step: int, row: npt.NDArray[np.float64]) -> Iterable[Hit]:
+    def _process_row(
+        self, step: int, row: npt.NDArray[np.float64], context: npt.NDArray[np.float64]
+    ) -> Iterable[Hit]:
         config, buffer = self._config, self._buffer
         assert buffer is not None
         if self._n_train < config.train_rows:

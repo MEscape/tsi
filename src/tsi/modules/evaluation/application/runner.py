@@ -28,8 +28,10 @@ from tsi.modules.evaluation.domain.matching import (
 )
 from tsi.modules.simulation.contracts import ObservationRun, ScenarioGenerator, ScenarioSpec
 from tsi.modules.simulation.contracts.ground_truth import GroundTruth, GroundTruthProvider
+from tsi.shared.domain.model import Channel
 
-DetectorFactory = Callable[[], Detector]
+#: Builds a detector from the declarations of the channels it will receive.
+DetectorFactory = Callable[[Sequence[Channel]], Detector]
 
 
 def config_hash(detector: Detector) -> str:
@@ -98,7 +100,7 @@ class ExperimentRunner:
         channel_entity = {c.id: c.entity_id for c in run.channels}
         results = []
         for factory in factories:
-            detector = factory()
+            detector = factory(run.channels)
             alarms = feed(detector, run, settings.chunk_rows)
             table = AlarmTable(alarm_records(alarms, channel_entity))
             points = {

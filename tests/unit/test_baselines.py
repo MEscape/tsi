@@ -3,22 +3,35 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from dataclasses import replace
 
 import numpy as np
 import pytest
 
+from tsi.bootstrap.wiring import baseline_factories
 from tsi.modules.detection.baselines import (
     ChannelZScore,
     RollingCorrelationChange,
     StaticVarConfig,
     StaticVarDeviation,
 )
+from tsi.modules.detection.baselines._base import StreamingDetector
 from tsi.modules.detection.contracts import Alarm, Detector
-from tsi.modules.simulation.application.scenarios import s0_value_anomalies, s1_relation_change
+from tsi.modules.simulation.application.scenarios import (
+    s0_value_anomalies,
+    s1_relation_change,
+    s2_regime_changes,
+)
 from tsi.modules.simulation.application.simulator import Simulator
 from tsi.modules.simulation.contracts.ground_truth import GroundTruth
-from tsi.shared.domain.model import ObservationBatch, ObservationStatus
+from tsi.shared.domain.model import (
+    Channel,
+    ChannelRole,
+    ObservationBatch,
+    ObservationStatus,
+    ValueType,
+)
 
 SIM = Simulator()
 
@@ -209,3 +222,112 @@ class TestBehaviourOnTheScenarios:
             after = max_score(alarms, pair, start, start + 200)
             before = max_score(alarms, pair, 700, start)
             assert after < 1.5 * before
+
+
+class Recorder(StreamingDetector):
+    """A minimal detector that records what it is given and alarms on the *second* signal."""
+
+    def __init__(self, channels: Sequence[Channel]) -> None:
+        super().__init__("recorder", channels)
+        self.rows: list[list[float]] = []
+        self.contexts: list[list[float]] = []
+        self.n_signals = -1
+
+    def config(self) -> dict[str, object]:
+        return {"detector": self.detector_id}
+
+    def _on_start(self, n_channels: int) -> None:
+        self.n_signals = n_channels
+
+    def _process_row(self, step, row, context):  # type: ignore[no-untyped-def]
+        self.rows.append(row.tolist())
+        self.contexts.append(context.tolist())
+        return [("channel", (1,), 1.0)] if step == 0 else []
+
+
+class TestChannelRoles:
+    def stream(self) -> tuple[ObservationBatch, list[Channel]]:
+        # Column order: a, ctx, b, c  (the context sits in the middle on purpose).
+        ids = ("a", "ctx", "b", "c")
+        values = np.arange(12, dtype=np.float64).reshape(3, 4)
+        batch = ObservationBatch(
+            ids,
+            np.datetime64("2026-01-01T00:00:00", "ns") + np.arange(3) * np.timedelta64(1, "s"),
+            values,
+            np.zeros((3, 4), dtype=np.uint8),
+        )
+        roles = {"a": ChannelRole.SIGNAL, "ctx": ChannelRole.CONTEXT}
+        channels = [
+            Channel(i, f"e-{i}", ValueType.NUMERIC, role=roles.get(i, ChannelRole.SIGNAL))
+            for i in ids
+        ]
+        return batch, channels
+
+    def test_signal_and_context_columns_are_split_by_declared_role(self) -> None:
+        batch, channels = self.stream()
+        detector = Recorder(channels)
+
+        detector.update(batch)
+
+        assert detector.n_signals == 3
+        assert detector.rows[0] == [0.0, 2.0, 3.0]  # a, b, c
+        assert detector.contexts[0] == [1.0]  # ctx
+        assert detector.contexts[2] == [9.0]
+
+    def test_alarm_indices_refer_to_signals_and_are_mapped_to_the_right_ids(self) -> None:
+        batch, channels = self.stream()
+
+        alarms = Recorder(channels).update(batch)
+
+        assert [a.channels for a in alarms] == [("b",)]  # second *signal*, not second column
+
+    def test_undeclared_channels_count_as_signals(self) -> None:
+        batch, _ = self.stream()
+        detector = Recorder([])
+
+        detector.update(batch)
+
+        assert detector.n_signals == 4
+        assert detector.contexts[0] == []
+
+    def test_a_stream_without_signals_is_rejected(self) -> None:
+        batch, channels = self.stream()
+        only_context = [replace(c, role=ChannelRole.CONTEXT) for c in channels]
+
+        with pytest.raises(ValueError, match="signal channel"):
+            Recorder(only_context).update(batch)
+
+    @pytest.mark.parametrize("name", list(FACTORIES))
+    def test_baselines_never_name_a_context_channel_in_an_alarm(self, name: str) -> None:
+        spec = s2_regime_changes(1)
+        run = SIM.generate(spec)
+        factory = baseline_factories()[name]
+
+        alarms = factory(run.channels).update(run.observations)
+
+        assert alarms
+        assert all("ctx.mode" not in a.channels for a in alarms)
+
+    @pytest.mark.parametrize("name", list(FACTORIES))
+    def test_a_declared_context_channel_does_not_change_what_the_baselines_report(
+        self, name: str
+    ) -> None:
+        batch = s1_batch()
+        factory = baseline_factories()[name]
+        plain_channels = [Channel(c, c, ValueType.NUMERIC) for c in batch.channel_ids]
+        rng = np.random.default_rng(0)
+        extra = ObservationBatch(
+            (*batch.channel_ids, "ctx"),
+            batch.times,
+            np.column_stack([batch.values, rng.integers(0, 3, batch.n_rows).astype(float)]),
+            np.zeros((batch.n_rows, batch.n_channels + 1), dtype=np.uint8),
+        )
+        with_ctx = [
+            *plain_channels,
+            Channel("ctx", "ctx", ValueType.CATEGORICAL, ChannelRole.CONTEXT),
+        ]
+
+        without = key(factory(plain_channels).update(batch))
+        with_context = key(factory(with_ctx).update(extra))
+
+        assert with_context == without

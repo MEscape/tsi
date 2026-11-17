@@ -7,7 +7,7 @@ Rows containing NaN are left out of both windows.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -15,6 +15,7 @@ import numpy.typing as npt
 
 from tsi.modules.detection.baselines._base import Hit, StreamingDetector
 from tsi.modules.detection.domain.rolling import RowBuffer, correlation_matrix
+from tsi.shared.domain.model import Channel
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,10 @@ class RollingCorrelationConfig:
 
 
 class RollingCorrelationChange(StreamingDetector):
-    def __init__(self, config: RollingCorrelationConfig | None = None) -> None:
-        super().__init__("m1-rolling-correlation")
+    def __init__(
+        self, config: RollingCorrelationConfig | None = None, channels: Sequence[Channel] = ()
+    ) -> None:
+        super().__init__("m1-rolling-correlation", channels)
         self._config = config or RollingCorrelationConfig()
         self._buffer: RowBuffer | None = None
 
@@ -38,7 +41,9 @@ class RollingCorrelationChange(StreamingDetector):
     def _on_start(self, n_channels: int) -> None:
         self._buffer = RowBuffer(self._config.window + self._config.reference, n_channels)
 
-    def _process_row(self, step: int, row: npt.NDArray[np.float64]) -> Iterable[Hit]:
+    def _process_row(
+        self, step: int, row: npt.NDArray[np.float64], context: npt.NDArray[np.float64]
+    ) -> Iterable[Hit]:
         config, buffer = self._config, self._buffer
         assert buffer is not None
         buffer.push(row)
