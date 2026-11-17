@@ -9,6 +9,7 @@ from tsi.modules.evaluation.domain.matching import (
     AlarmTable,
     TruthEvent,
     at_matched_far,
+    calibrate_threshold,
     compute_metrics,
 )
 
@@ -238,3 +239,47 @@ class TestFalseAlarmsPerRegimeChange:
         )
 
         assert result.far_rc == 1.0
+
+
+class TestCalibration:
+    """Thresholds fixed on clean runs: every alarm there is false, rates are pooled over runs."""
+
+    def tables(self) -> tuple[list[AlarmTable], list[int]]:
+        run_a = AlarmTable([relation(OTHER, 100, 0.2), relation(OTHER, 400, 0.4)])
+        run_b = AlarmTable([relation(OTHER, 300, 0.6), relation(OTHER, 700, 0.8)])
+        return [run_a, run_b], [1000, 1000]
+
+    def test_picks_the_lowest_threshold_meeting_the_pooled_target(self) -> None:
+        tables, steps = self.tables()
+
+        # 4 false episodes in 2000 steps is 2 per 1000 at the lowest score; target 1 needs 2.
+        threshold = calibrate_threshold(tables, steps, GAP, target_far=1.0, n_candidates=40)
+        kept = [a for t in tables for a in t.scores if a >= threshold]
+
+        assert len(kept) == 2
+        assert 0.4 < threshold <= 0.6
+
+    def test_a_loose_target_keeps_every_alarm(self) -> None:
+        tables, steps = self.tables()
+
+        assert calibrate_threshold(tables, steps, GAP, target_far=5.0) == pytest.approx(0.2)
+
+    def test_a_zero_target_silences_the_detector(self) -> None:
+        tables, steps = self.tables()
+
+        assert calibrate_threshold(tables, steps, GAP, target_far=0.0) == float("inf")
+
+    def test_the_rate_is_pooled_over_runs_not_averaged_per_run(self) -> None:
+        busy = AlarmTable([relation(OTHER, s, 1.0) for s in (100, 300, 500, 700)])  # 4 episodes
+        quiet = AlarmTable([])
+        # 4 episodes over 4000 steps = 1.0 per 1000 in total, although the busy run alone has 4.0
+        assert calibrate_threshold([busy, quiet], [1000, 3000], GAP, target_far=1.0) == 1.0
+
+    def test_no_alarms_on_clean_runs_means_every_score_qualifies(self) -> None:
+        assert calibrate_threshold([AlarmTable([]), AlarmTable([])], [1000, 1000], GAP, 1.0) == 0.0
+        assert calibrate_threshold([], [], GAP, 1.0) == 0.0
+
+    def test_alarms_that_merge_into_one_episode_count_once(self) -> None:
+        run = AlarmTable([relation(OTHER, 100, 0.5), relation(OTHER, 105, 0.5)])
+
+        assert calibrate_threshold([run], [1000], GAP, target_far=1.0) == pytest.approx(0.5)

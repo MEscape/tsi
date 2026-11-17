@@ -201,3 +201,34 @@ def at_matched_far(
         if metrics.far_per_1000 <= target_far:
             break
     return metrics
+
+
+def calibrate_threshold(
+    tables: Sequence[AlarmTable],
+    n_steps: Sequence[int],
+    merge_gap: int,
+    target_far: float,
+    n_candidates: int = 40,
+) -> float:
+    """The lowest threshold whose false-alarm rate, pooled over **clean** runs, is at most
+    ``target_far`` per 1000 steps. Every alarm on a clean run is false by definition.
+
+    Returns 0.0 when the detector raised no alarm at all on the clean runs (every score qualifies)
+    and ``inf`` when even the highest score would exceed the target.
+    """
+    scores = np.concatenate([table.scores for table in tables]) if tables else np.empty(0)
+    if scores.size == 0:
+        return 0.0
+    candidates = sorted(
+        {float(q) for q in np.quantile(scores, np.linspace(0.0, 1.0, n_candidates))}
+    )
+    candidates.append(float("inf"))
+    total_steps = sum(n_steps)
+    for threshold in candidates:
+        false = sum(
+            compute_metrics(table, [], steps, 1, merge_gap, "strict", threshold).n_false_episodes
+            for table, steps in zip(tables, n_steps, strict=True)
+        )
+        if false / total_steps * 1000.0 <= target_far:
+            return threshold
+    return float("inf")

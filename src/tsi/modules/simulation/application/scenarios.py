@@ -287,3 +287,26 @@ def s3b_fault_at_regime_change(
         placed,
         fault_duration,
     )
+
+
+def c0_clean(seed: int, n_entities: int = 8, n_steps: int = 4000) -> ScenarioSpec:
+    """Calibration scenario C0: a clean stationary system with the mode-0 structure. No faults, no
+    regime changes (protocol amendment A5b)."""
+    return ScenarioSpec(
+        name="C0-clean-mode0",
+        seed=seed,
+        n_entities=n_entities,
+        n_steps=n_steps,
+        relations=_paired_relations(n_entities, 0.8),
+    )
+
+
+def c1_clean(seed: int, n_entities: int = 8, n_steps: int = 4000) -> ScenarioSpec:
+    """Calibration scenario C1: a clean stationary system with the mode-1 structure."""
+    return ScenarioSpec(
+        name="C1-clean-mode1",
+        seed=seed,
+        n_entities=n_entities,
+        n_steps=n_steps,
+        relations=_paired_relations(n_entities, 0.2),
+    )

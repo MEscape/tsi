@@ -143,6 +143,13 @@ Primary metric for ranking: localisation F1; secondary: FAR-RC, delay, calibrati
   deployable, unlike the oracle choice, and makes FAR-RC and recall comparable. The oracle matched-FAR
   point remains as a secondary report. E0, E0b and E1 are unaffected.
   (c) The criteria of section 5 for RQ1, RQ1b and RQ3 are evaluated at this operating point.
+  *Second probe, after the implementation of (a) and (b)* (exploratory, not registered): calibration on C0
+  with seeds 901 to 904, evaluation on S1, S2, S3a, S3b with seeds 701 to 710, all four baselines.
+  Observed: at the calibrated threshold the static residual-correlation detector (M2r) raised 2.7
+  false episodes per regime change on S2 (the oracle operating point had shown 0.0) and still found all
+  faults on S3a and S3b; M1 raised 0.9 per regime change and found 4 of 20 (S3a) and 14 of 20 (S3b)
+  faults; M0 and M2 found none. These seeds are outside the registered ranges (1 to 30 for evaluation,
+  101 to 110 for calibration) and are used only by unit tests and probes.
 - Simulator limits that bound the claims of S1 to S3 are in ADR-0012.
 
 Each future amendment is listed here with date, reason and whether any run preceded it.

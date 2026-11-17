@@ -50,6 +50,9 @@ class RunResult(_Frozen):
     n_steps: int
     n_true_events: int
     n_regime_changes: int = 0
+    #: ``oracle_matched_far`` (threshold chosen with ground truth) or ``calibrated`` (fixed on clean
+    #: calibration runs, protocol amendment A5b).
+    operating_point: str = "oracle_matched_far"
     results: tuple[DetectorResult, ...]
 
 

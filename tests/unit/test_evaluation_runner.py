@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 
+import numpy as np
 import pytest
 
 from tsi.bootstrap.wiring import baseline_factories, make_runner, make_simulator
@@ -16,9 +17,11 @@ from tsi.modules.evaluation.application.leakage import (
 from tsi.modules.evaluation.application.runner import config_hash
 from tsi.modules.evaluation.contracts import ExperimentSettings, RunManifest
 from tsi.modules.simulation.application.scenarios import (
+    c0_clean,
     s0_value_anomalies,
     s1_relation_change,
     s2_regime_changes,
+    s3a_faults_in_stable_regimes,
 )
 from tsi.shared.domain.model import Channel
 
@@ -152,3 +155,73 @@ class TestLeakageChecks:
 
         for spec in (s0_value_anomalies(1), s1_relation_change(1)):
             assert metadata_is_label_free(simulator.generate(spec))
+
+
+class TestCalibratedOperatingPoint:
+    """Thresholds fixed on clean runs, applied unchanged (protocol amendment A5b).
+
+    The seeds here (901+ for calibration, 701+ for evaluation) lie outside the registered ranges
+    (101 to 110 and 1 to 30), so the tests do not touch the pre-registered experiments."""
+
+    CAL_SEEDS = (901, 902)
+
+    @pytest.fixture(scope="class")
+    def thresholds(self) -> dict[str, float]:
+        return RUNNER.calibrate(
+            [c0_clean(s) for s in self.CAL_SEEDS], list(FACTORIES.values()), SETTINGS
+        )
+
+    def test_one_threshold_per_detector(self, thresholds: dict[str, float]) -> None:
+        assert set(thresholds) == {FACTORIES[n](()).detector_id for n in FACTORIES}
+        assert all(0.0 < t < float("inf") for t in thresholds.values())
+
+    def test_the_calibration_scenarios_must_be_clean(self) -> None:
+        with pytest.raises(ValueError, match="must be clean"):
+            RUNNER.calibrate([s1_relation_change(901)], [FACTORIES["m1"]], SETTINGS)
+        with pytest.raises(ValueError, match="must be clean"):
+            RUNNER.calibrate([s2_regime_changes(901)], [FACTORIES["m1"]], SETTINGS)
+
+    def test_the_calibrated_threshold_keeps_false_alarms_near_target_on_a_new_clean_run(
+        self, thresholds: dict[str, float]
+    ) -> None:
+        run = RUNNER.run_calibrated(c0_clean(903), list(FACTORIES.values()), thresholds, SETTINGS)
+
+        assert run.n_true_events == 0
+        assert all(r.strict.far_per_1000 <= 3 * SETTINGS.target_far_per_1000 for r in run.results)
+
+    def test_a_calibrated_run_applies_the_fixed_threshold_and_says_so(
+        self, thresholds: dict[str, float]
+    ) -> None:
+        run = RUNNER.run_calibrated(
+            s1_relation_change(701), list(FACTORIES.values()), thresholds, SETTINGS
+        )
+
+        assert run.operating_point == "calibrated"
+        for result in run.results:
+            assert result.strict.threshold == pytest.approx(thresholds[result.detector_id])
+            assert result.lenient.threshold == pytest.approx(thresholds[result.detector_id])
+        assert RUNNER.run(s1_relation_change(701), [FACTORIES["m1"]], SETTINGS).operating_point == (
+            "oracle_matched_far"
+        )
+
+    def test_a_static_detector_pays_for_regime_changes_with_false_alarms(
+        self, thresholds: dict[str, float]
+    ) -> None:
+        """The property that makes RQ1 testable: at a deployable threshold, the static
+        residual-correlation detector (M2r) raises many false episodes after legitimate regime
+        changes, yet still finds the (smaller than the regime gap) faults."""
+        m2r = FACTORIES["m2r"](()).detector_id
+        far_rc, found, events = [], 0, 0
+        for seed in (701, 702, 703):
+            quiet = RUNNER.run_calibrated(
+                s2_regime_changes(seed), [FACTORIES["m2r"]], thresholds, SETTINGS
+            )
+            far_rc.append(quiet.results[0].strict.far_rc)
+            faulty = RUNNER.run_calibrated(
+                s3a_faults_in_stable_regimes(seed), [FACTORIES["m2r"]], thresholds, SETTINGS
+            )
+            found += faulty.results[0].strict.n_detected
+            events += faulty.results[0].strict.n_events
+            assert faulty.results[0].detector_id == m2r
+        assert float(np.mean([v for v in far_rc if v is not None])) > 1.0
+        assert found == events
