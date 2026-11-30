@@ -6,6 +6,11 @@ from tsi.modules.detection.baselines.m1_rolling_correlation import (
     RollingCorrelationConfig,
 )
 from tsi.modules.detection.baselines.m2_static_var import StaticVarConfig, StaticVarDeviation
+from tsi.modules.detection.baselines.m2x_varx import (
+    StaticVarxDeviation,
+    VarxConfig,
+    estimate_exogenous_shift,
+)
 
 __all__ = [
     "ChannelZScore",
@@ -13,5 +18,8 @@ __all__ = [
     "RollingCorrelationConfig",
     "StaticVarConfig",
     "StaticVarDeviation",
+    "StaticVarxDeviation",
+    "VarxConfig",
     "ZScoreConfig",
+    "estimate_exogenous_shift",
 ]

@@ -8,6 +8,10 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 
+from tsi.modules.detection.application.calibration import (
+    OnlineCalibratedDetector,
+    OnlineCalibrationConfig,
+)
 from tsi.modules.detection.baselines import (
     ChannelZScore,
     RollingCorrelationChange,
@@ -16,16 +20,39 @@ from tsi.modules.detection.baselines import (
 )
 from tsi.modules.detection.contracts import Detector
 from tsi.modules.evaluation.application.runner import ExperimentRunner
-from tsi.modules.simulation.application.scenarios import s0_value_anomalies, s1_relation_change
+from tsi.modules.simulation.application.scenarios import (
+    c0_clean,
+    c1_clean,
+    s0_value_anomalies,
+    s1_relation_change,
+    s1b_lagged_coupling,
+    s2_regime_changes,
+    s3a_faults_in_stable_regimes,
+    s3b_fault_at_regime_change,
+    s4_gradual_drift,
+    s5_observation_faults,
+    s6_missingness,
+)
 from tsi.modules.simulation.application.simulator import Simulator
 from tsi.shared.domain.model import Channel
 
 __all__ = [
+    "OnlineCalibratedDetector",
+    "OnlineCalibrationConfig",
     "baseline_factories",
+    "c0_clean",
+    "c1_clean",
     "make_runner",
     "make_simulator",
     "s0_value_anomalies",
     "s1_relation_change",
+    "s1b_lagged_coupling",
+    "s2_regime_changes",
+    "s3a_faults_in_stable_regimes",
+    "s3b_fault_at_regime_change",
+    "s4_gradual_drift",
+    "s5_observation_faults",
+    "s6_missingness",
 ]
 
 
