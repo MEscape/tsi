@@ -150,6 +150,35 @@ Primary metric for ranking: localisation F1; secondary: FAR-RC, delay, calibrati
   faults on S3a and S3b; M1 raised 0.9 per regime change and found 4 of 20 (S3a) and 14 of 20 (S3b)
   faults; M0 and M2 found none. These seeds are outside the registered ranges (1 to 30 for evaluation,
   101 to 110 for calibration) and are used only by unit tests and probes.
+- 2026-11-30, **before re-baselining E0/E0b/E1 and before any registered E2 run** (A6): four
+  methodological corrections discovered by auditing the evaluation harness and committed E0/E1
+  manifest (plus non-registered seeds 701 to 750 and 901 to 904).
+  (a) *Exact threshold selection:* `at_matched_far` and `calibrate_threshold` replace the 40-point
+  linear quantile grid over raw alarm streams with an exact descending score-level sweep, choosing
+  the lowest unique alarm score $\tau$ such that $\mathrm{FAR}(t) \le \text{target}$ for all
+  $t \ge \tau$ (or $+\infty$ if none). The 40-quantile grid had a 2.56% tail gap that pinned dense
+  relation detectors (M1, M2, and M2r on clean runs) to `max(scores)`, capping M1 at 1 episode per
+  run on S1 and calibrating dense detectors ~16x to 40x stricter than the nominal FAR target. The
+  exact sweep is monotone-safe against episode splitting and invariant to lowering
+  `report_threshold`.
+  (b) *Event-level precision for Localisation F1:* `precision` is computed at event level as
+  `n_detected / (n_detected + n_false_episodes)` (undefined when the denominator is 0), matching
+  section 4 ("precision and recall over (relation, change) pairs"). Previously, late alarms in
+  `(start + W, end + W]` and fragmented episodes over long faults counted as extra true episodes
+  and inflated precision even when `n_detected == 0`.
+  (c) *Mode-faithful calibration scenarios C0 and C1:* `c0_clean` and `c1_clean` carry a
+  `ContextSpec` matching S2's two operating modes (`switches=()`, `initial_mode=0` for C0 and
+  `initial_mode=1` with `mean_shift=1.0` for C1), so they emit `ctx.mode` and match S2's per-mode
+  marginals and correlations while remaining fault-free and switch-free.
+  (d) *Disjoint reference-fit vs. threshold-calibration seeds:* any detector that learns per-mode or
+  exogenous references from clean historical runs (M3, VARX) fits its model parameters on clean
+  C0/C1 seeds 201 to 205, strictly disjoint from threshold-calibration seeds 101 to 110 and
+  evaluation seeds 1 to 30, preventing in-sample threshold optimism.
+  (e) *S3a/S3b reliability & balance:* `s3a_faults_in_stable_regimes` previously failed with
+  `ValueError` on ~10% of default seeds (~24% at `transition_steps=50`) when random switch jitter
+  left fewer than 2 stable stretches of length >= 300, and both S3a and S3b placed ~67% of faults
+  in mode 1. Stable-stretch placement and mode-balanced fault selection are corrected before any
+  registered E2 run.
 - Simulator limits that bound the claims of S1 to S3 are in ADR-0012.
 
 Each future amendment is listed here with date, reason and whether any run preceded it.

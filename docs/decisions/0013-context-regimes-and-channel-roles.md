@@ -57,5 +57,6 @@ Leakage check: the context channel must not be predictive of fault labels in S3a
 - FAR-RC counts false episodes in `[t, t + tolerance]` after each regime change, averaged. It is only
   informative at a deployable operating point (amendment A5b), because an oracle threshold removes
   the false alarms by construction.
-- Not done yet: the VARX and M3 detectors, calibration runs and the calibrated operating point
-  (backlog D-03, D-02, S-22, V-18).
+- Completed follow-up (2026-11-30): C0/C1 calibration runs with `ctx.mode` and calibrated operating
+  point (A5b, A6a, A6c), VARX comparator (D-03), M3 mode-conditioned candidate (ADR-0014, D-02),
+  crash-free mode-balanced S3a/S3b (A6e), and context-to-fault AUROC leakage checks.
