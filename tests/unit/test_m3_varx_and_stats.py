@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-import numpy as np
 import pytest
 
 from tsi.modules.detection.baselines import (
@@ -113,7 +112,7 @@ class TestVarxAndM3Contracts:
         assert set(ref.correlations) == {0, 1}
         assert abs(ref.correlations[0][0, 1] - 0.8) < 0.1
         assert abs(ref.correlations[1][0, 1] - 0.2) < 0.15
-        assert np.mean([float(v[0]) for v in beta.values()]) > 0.5
+        assert float(beta.betas.mean()) > 0.5
 
         m3_factory = lambda ch: ModeConditionedRelationDetector(  # noqa: E731
             ModeRelationConfig(), channels=ch, reference=ref

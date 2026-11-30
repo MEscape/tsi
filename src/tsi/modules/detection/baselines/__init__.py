@@ -6,14 +6,25 @@ from tsi.modules.detection.baselines.m1_rolling_correlation import (
     RollingCorrelationConfig,
 )
 from tsi.modules.detection.baselines.m2_static_var import StaticVarConfig, StaticVarDeviation
+from tsi.modules.detection.baselines.m2e_residual_energy import (
+    ResidualEnergyConfig,
+    ResidualEnergyDeviation,
+)
 from tsi.modules.detection.baselines.m2x_varx import (
+    BaselineDiagnostics,
+    ExogenousShiftReference,
     StaticVarxDeviation,
     VarxConfig,
+    diagnose_training_window,
     estimate_exogenous_shift,
 )
 
 __all__ = [
+    "BaselineDiagnostics",
     "ChannelZScore",
+    "ExogenousShiftReference",
+    "ResidualEnergyConfig",
+    "ResidualEnergyDeviation",
     "RollingCorrelationChange",
     "RollingCorrelationConfig",
     "StaticVarConfig",
@@ -21,5 +32,6 @@ __all__ = [
     "StaticVarxDeviation",
     "VarxConfig",
     "ZScoreConfig",
+    "diagnose_training_window",
     "estimate_exogenous_shift",
 ]
