@@ -55,9 +55,19 @@ def correlation_matrix(window: Matrix, min_rows: int) -> Matrix | None:
         return None
     if not np.isnan(window).any():
         std = window.std(axis=0)
-        if np.any(std < 1e-12):
+        if np.all(std >= 1e-12):
+            return np.asarray(np.corrcoef(window, rowvar=False), dtype=np.float64)
+        # Some (not all) columns are constant (e.g. a single stuck sensor): compute valid pairs
+        # among active columns and leave constant columns as NaN instead of failing the whole run.
+        active = std >= 1e-12
+        if int(active.sum()) < 2:
             return None
-        return np.asarray(np.corrcoef(window, rowvar=False), dtype=np.float64)
+        corr = np.full((n_cols, n_cols), np.nan, dtype=np.float64)
+        np.fill_diagonal(corr, 1.0)
+        sub = np.asarray(np.corrcoef(window[:, active], rowvar=False), dtype=np.float64)
+        idx = np.flatnonzero(active)
+        corr[np.ix_(idx, idx)] = sub
+        return corr
 
     corr = np.full((n_cols, n_cols), np.nan, dtype=np.float64)
     np.fill_diagonal(corr, 1.0)
