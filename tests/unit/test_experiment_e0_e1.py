@@ -24,7 +24,7 @@ def test_the_e0_e1_script_runs_on_two_seeds(tmp_path: Path) -> None:
 
     manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["runs"]) == 4  # two seeds, scenarios S1 and S0
-    assert manifest["protocol_version"] == "1.0+A1"
+    assert manifest["protocol_version"] == "1.0+A6"
     assert len(manifest["lock_hash"]) == 64
     report = (tmp_path / "results.md").read_text(encoding="utf-8")
     assert "E0b" in report

@@ -13,9 +13,12 @@ property (ADR-0007). It is not an LLM wrapper, chatbot or RAG application.
 
 **Status:** foundation audit and literature research done; technology definition accepted
 (ADR-0007); data model, module structure and event scope accepted (ADR-0008 to ADR-0011);
-simulator scenarios S0 and S1 (ADR-0012), baselines M0, M1, M2, M2r, and an evaluation runner
-implemented; experiments E0 and E0b run (`docs/experiments/results_e0_e1.md`). The candidate method and
-the regime scenario S2 do not exist yet, so no hypothesis has been tested. Earlier plans in `docs/architecture/overview.md` are superseded in part.
+simulator scenarios S0, S1, S1b, S2 (with gradual transitions), S3a, S3b, S4, S5, S6 and
+calibration scenarios C0/C1 (ADR-0012, ADR-0013) implemented; baselines M0, M1, M2, M2r, VARX,
+candidate M3 (ADR-0014), online ACI calibration, domain profiles (`generic`, `smart-city`,
+`automotive`, `it-infra`), exact threshold calibration & evaluation runner (Protocol v1.0 + A6),
+and experiments E0/E0b/E1, E2, and E3–E5 implemented. Earlier plans in
+`docs/architecture/overview.md` are superseded in part.
 
 See [`BACKLOG.md`](BACKLOG.md) for the prioritised list of open work.
 

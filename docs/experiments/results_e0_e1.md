@@ -67,3 +67,20 @@ data. Seeds 1 to 10 had been seen in exploration (protocol A1).
 After the role-aware detector refactor (ADR-0013, step D-01) the experiment was run again. All
 numbers in this document are unchanged; only the recorded code revision differs (see
 `experiments/e0_e1/results/manifest.json`).
+
+## Amendment A6 Re-baseline (2026-11-30)
+Auditing `experiments/e0_e1/results/manifest.json` revealed that the A1 40-quantile threshold grid
+pinned dense relation detectors (`m1` at ~7,839 alarms/run; `m2` at ~13,663 alarms/run) to
+`max(scores)` (`max_eps = 1` on 30/30 seeds), artificially capping `m1` at $\le 0.50$ recall
+(`0.433`, `FAR = 0.00`). Under Amendment A6 (exact descending score-level sweep + event-level
+precision), re-running `experiments/e0_e1/run.py` on seeds 1 to 30 gives:
+
+| Detector | Strict recall (A6) | 95% CI | Lenient recall | Mean F1 | Mean FAR /1000 | Median delay |
+|---|---|---|---|---|---|---|
+| m0 (m0-ewma-zscore) | 0.000 | 0.000 to 0.000 | 0.100 | 0.000 | 1.00 | - |
+| m1 (m1-rolling-correlation) | 0.967 | 0.917 to 1.000 | 0.983 | 0.486 | 1.00 | 79 |
+| m2 (m2-var-coefficient) | 0.000 | 0.000 to 0.000 | 0.167 | 0.000 | 1.00 | - |
+| m2r (m2r-var-residual) | 1.000 | 1.000 to 1.000 | 1.000 | 0.500 | 1.00 | 71 |
+
+E0 PASS; E0b PASS (`0.100`, 6/60); E1 M0 on S0 strict recall `0.862` (362/420). Every detector now
+operates cleanly at the matched 1.00 FAR/1000 target.

@@ -1,0 +1,16 @@
+{
+ "protocol_version": "1.0+A6",
+ "code_revision": "2c86d47e2c2cdd2679b3c359b16c698d7fa064c4",
+ "lock_hash": "b6a417749b69c3fd10a08fed29841c870627d2aee33a047b36c338987cde9b30",
+ "settings": {
+  "protocol_version": "1.0",
+  "tolerance_steps": 200,
+  "merge_gap_steps": 50,
+  "target_far_per_1000": 1.0,
+  "chunk_rows": 100
+ },
+ "runs": [],
+ "protocol_hash": "11d50235be1dfe81892c2090c5e5dbf0ed8d93054ea9b9b01b6fb86db91d0e2c",
+ "python_version": "3.12.15",
+ "platform_info": "Windows-11-10.0.26200-SP0"
+}

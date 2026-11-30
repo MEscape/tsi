@@ -64,7 +64,9 @@ ban-relative-imports = "parents"
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+mypy_path = "src"
+files = ["src/tsi", "tests", "experiments"]
+explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
 

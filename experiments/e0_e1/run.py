@@ -48,6 +48,7 @@ def pooled(runs: list[RunResult], detector_id: str, mode: str) -> dict[str, floa
     ]
     detected = np.array([p.n_detected for p in points])
     events = np.array([p.n_events for p in points])
+    f1s = np.array([p.f1 if p.f1 is not None else 0.0 for p in points], dtype=np.float64)
     rng = np.random.default_rng(0)
     draws = rng.integers(0, len(points), size=(10_000, len(points)))
     boot = detected[draws].sum(axis=1) / events[draws].sum(axis=1)
@@ -58,6 +59,7 @@ def pooled(runs: list[RunResult], detector_id: str, mode: str) -> dict[str, floa
         "recall": float(detected.sum() / events.sum()),
         "ci_low": float(np.quantile(boot, 0.025)),
         "ci_high": float(np.quantile(boot, 0.975)),
+        "mean_f1": float(np.mean(f1s)),
         "mean_far": float(np.mean([p.far_per_1000 for p in points])),
         "max_far": float(np.max([p.far_per_1000 for p in points])),
         "median_delay": float(np.median(delays)) if delays else None,
@@ -95,7 +97,7 @@ def main(seeds: range = SEEDS, out: Path | None = None) -> None:
     )
 
     manifest = RunManifest(
-        protocol_version=settings.protocol_version + "+A1",
+        protocol_version=settings.protocol_version + "+A6",
         code_revision=code_revision(),
         lock_hash=lock_hash(),
         settings=settings,
@@ -113,7 +115,7 @@ def main(seeds: range = SEEDS, out: Path | None = None) -> None:
     lines = [
         "# Results: E0, E0b, E1 and S1 baseline characterisation",
         "",
-        f"Protocol: v1.0 with amendment A1. Seeds 1 to 30. Code revision: {manifest.code_revision}.",
+        f"Protocol: v1.0 with amendment A6 (exact threshold sweep, event-level precision). Seeds 1 to 30. Code revision: {manifest.code_revision}.",
         f"`uv.lock` SHA-256: {manifest.lock_hash}.",
         f"Settings: tolerance {settings.tolerance_steps} steps, merge gap {settings.merge_gap_steps}, "
         f"matched false-alarm rate {settings.target_far_per_1000} per 1000 steps.",
@@ -142,16 +144,16 @@ def main(seeds: range = SEEDS, out: Path | None = None) -> None:
         "Recall is pooled over 60 true relation changes (2 per run); the interval is a 95% bootstrap "
         "over seeds. Delay is the median over runs of the per-run median, in steps.",
         "",
-        "| Detector | Strict recall | 95% CI | Lenient recall | Mean FAR /1000 | Max FAR /1000 | Median delay |",
-        "|---|---|---|---|---|---|---|",
+        "| Detector | Strict recall | 95% CI | Lenient recall | Mean F1 | Mean FAR /1000 | Max FAR /1000 | Median delay |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for name, detector_id in ids.items():
         strict = pooled(s1_runs, detector_id, "strict")
         lenient = pooled(s1_runs, detector_id, "lenient")
         lines.append(
             f"| {name} ({detector_id}) | {strict['recall']:.3f} | {strict['ci_low']:.3f} to "
-            f"{strict['ci_high']:.3f} | {lenient['recall']:.3f} | {strict['mean_far']:.2f} | "
-            f"{strict['max_far']:.2f} | {fmt(strict['median_delay'], 0)} |"
+            f"{strict['ci_high']:.3f} | {lenient['recall']:.3f} | {strict['mean_f1']:.3f} | "
+            f"{strict['mean_far']:.2f} | {strict['max_far']:.2f} | {fmt(strict['median_delay'], 0)} |"
         )
     lines += [
         "",

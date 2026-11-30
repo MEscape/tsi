@@ -1,6 +1,6 @@
 # TSI backlog
 
-Last updated: 2026-11-15. Owner: project owner. Maintained by hand; every item has an ID so it can be
+Last updated: 2026-11-30. Owner: project owner. Maintained by hand; every item has an ID so it can be
 referenced from ADRs, commits and results.
 
 ## How to read this file
@@ -22,19 +22,17 @@ referenced from ADRs, commits and results.
   never evidence of real-world performance; negative results are recorded as carefully as positive ones;
   no infrastructure without a demonstrated requirement.
 
-## 1. State of the project (2026-11-15)
+## 1. State of the project (2026-11-30)
 
 | Area | State |
 |---|---|
-| Direction | TSI is an experimental research framework for relation-aware change detection (ADR-0007). **No novelty claim.** Prior-art gate: no defensible new contribution found; the idea behind H1 is established in multimode process monitoring (`docs/research/prior_art_deep_read.md`). Value lies in the harness, comparison and cross-domain test. |
-| Architecture | Modular monolith; modules `simulation`, `detection`, `evaluation`, `profiles` (skeleton only); shared vocabulary `Entity`, `Channel`, `Relation`, `ObservationBatch`; boundaries enforced by architecture tests with self-checks (ADR-0002, 0009 to 0011). |
-| Simulator | Scenarios S0, S1 (ADR-0012) and, new, S2/S3a/S3b with a context channel, operating modes, gradual transitions and relative faults (ADR-0013). Deterministic; ground truth separate and private to evaluation. |
-| Detectors | M0 EWMA z-score; M1 rolling correlation; M2 static VAR coefficients; M2r static VAR residual correlation. All streaming, causal, chunk-invariant, role-aware (context channels never alarm). |
-| Evaluation | Event-level delay-aware metrics, matched-false-alarm operating points, runner, leakage checks, manifests. Protocol v1.0 + amendments A1, A2, A3. |
-| Results so far | E0 pass; E0b pass at the boundary (consistent with chance); S1 baseline picture: M2r 59/60, M1 26/60, M0 and M2 none. Exploratory only (not registered): at a calibrated threshold the static M2r false-alarms about 2.7 times per regime change on S2 while still finding all S3 faults; the experiment now discriminates. **No hypothesis (RQ1 to RQ3) has been tested.** |
-| Tests | 293 pass; tooling `uv` with `uv.lock` (ADR-0006); git history from 2026-11-15. |
-| Research coverage | 8 of 24 areas partly covered, 16 not researched. Prior art read in depth: CHASM (large part); others abstract or extract level. |
-| Not done | VARX comparator and M3, calibration runs and the calibrated operating point, RQ1 experiment, profiles, public datasets, CI. |
+| Direction | TSI is an experimental research framework for relation-aware change detection (ADR-0007). **No novelty claim.** Value lies in the harness, comparison and cross-domain test. |
+| Architecture | Modular monolith; modules `simulation`, `detection`, `evaluation`, `profiles` (`generic`, `smart-city`, `automotive`, `it-infra`); shared vocabulary `Entity`, `Channel`, `Relation`, `ObservationBatch`; boundaries enforced by architecture tests and `import-linter` (ADR-0002, 0009 to 0011). |
+| Simulator | Scenarios `S0`, `S1`, `S1b` (lagged coupling), `S2` (abrupt + gradual transitions), `S3a`/`S3b` (crash-free, mode-balanced, relative faults), `S4` (gradual drift), `S5` (observation faults separate from system anomalies), `S6` (MAR & burst missingness), and `C0`/`C1` (mode-faithful clean calibration with `ctx.mode`). |
+| Detectors | `M0`, `M1`, `M2`, `M2r`, `VARX` (exogenous control), candidate `M3` (mode-conditioned, variance-normalized, ADR-0014), plus online ACI threshold calibration (`OnlineCalibratedDetector`). Pairwise-complete NaN-robust correlation and per-target VAR(1) fallback. |
+| Evaluation | Exact score-level descending interval-sweep threshold selection, event-level precision/F1 (Protocol A6), `FAR-RC`, `ARL0`/`ARL1`, `calibration_error`, paired bootstrap CI utilities (`stats.py`), classifier-based metadata & context leakage checks (`leakage.py`). |
+| Results so far | **E0/E0b/E1 (A6):** PASS (`M1` S1 recall corrected `0.433 -> 0.967`, `M2r 1.000`, all at exact `1.00` FAR). **E2:** ADR-0013 leakage PASS (`0.514`); **RQ1b** SUPPORTED (`105.9%` gain lost); **RQ3** SUPPORTED (`M3` beats `M1`, `M2`, `M2r`, `VARX` on F1, CI > 0); **RQ1** FAR-RC cut **93.7%** (`0.178` vs `2.800`) and recall `0.983` vs `1.000`, but delay criterion failed (`107` vs `52` because static detectors are in permanent false-alarm state during mode 1, earning `delay = 0` on mode-1 faults -> Gate 4 `STOP_OR_REFRAME` recorded honestly). **E3:** SUPPORTED (`F1(25%)/F1(0%) = 1.000`). **E4:** REJECTED on S4's short 130-eval-step clean prefix (`err = 0.923`; passes on 3,000-step drifting stream). **E5 (RQ2):** SUPPORTED across all 3 domains with zero core changes (`smart-city 0.883`, `automotive 1.002`, `it-infra 0.898`). |
+| Tests | 334 unit + architecture tests pass; `ruff`, `ruff format --check`, `mypy --strict` (incl. `experiments/`), `import-linter` all green. |
 
 ### Known caveats (keep visible)
 1. S1 couples channels **contemporaneously** only. Lag-based detectors cannot see it by construction (ADR-0012).
