@@ -9,7 +9,7 @@
     "m1-rolling-correlation": 0.5943733630392161,
     "m2-var-coefficient": 0.6959394688596657,
     "m2r-var-residual": 0.27424963039667266,
-    "m2x-varx-residual": 0.271543942685007,
+    "m2x-varx-residual": 0.2718341683819428,
     "m3-ablation-no-context": 0.2742496303966727,
     "m3-mode-relation": 0.23391124599446894
   },
@@ -21,21 +21,21 @@
   "rq1": {
     "supported": false,
     "m3_s2_far_rc": 0.17777777777777773,
-    "baseline_s2_far_rc": 2.8000000000000003,
-    "relative_reduction": 0.9365079365079366,
+    "baseline_s2_far_rc": 2.7888888888888896,
+    "relative_reduction": 0.9362549800796813,
     "paired_diff_ci": [
-      2.5222222222222217,
-      2.7222222222222223
+      2.5111111111111115,
+      2.711111111111111
     ],
     "m3_s3_recall": 0.9833333333333333,
     "baseline_s3_recall": 1.0,
     "m3_s3_median_delay": 106.75,
-    "baseline_s3_median_delay": 51.5
+    "baseline_s3_median_delay": 50.75
   },
   "rq1b": {
     "supported": true,
     "ablation_s2_far_rc": 2.9555555555555557,
-    "improvement_lost_fraction": 1.059322033898305
+    "improvement_lost_fraction": 1.0638297872340423
   },
   "rq3": {
     "supported": true,
@@ -59,9 +59,9 @@
         "beats": true
       },
       "varx": {
-        "diff_mean": 0.11818910172883339,
-        "ci_low": 0.08969497262808664,
-        "ci_high": 0.14830685094584733,
+        "diff_mean": 0.11772373376346543,
+        "ci_low": 0.08995863652410348,
+        "ci_high": 0.1475196867856182,
         "beats": true
       }
     }

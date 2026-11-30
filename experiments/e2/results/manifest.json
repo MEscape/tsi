@@ -1,6 +1,6 @@
 {
  "protocol_version": "1.0+A6",
- "code_revision": "2c86d47e2c2cdd2679b3c359b16c698d7fa064c4",
+ "code_revision": "d2885f4ed5fd5c88d1dc5524e8cf91528d704bfd",
  "lock_hash": "b6a417749b69c3fd10a08fed29841c870627d2aee33a047b36c338987cde9b30",
  "settings": {
   "protocol_version": "1.0",
@@ -169,11 +169,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6034,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6077,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -184,12 +184,12 @@
       "far_per_1000": 4.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.808108108108108,
+      "arl0_steps": 10.778975741239892,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -200,7 +200,7 @@
       "far_per_1000": 4.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.808108108108108,
+      "arl0_steps": 10.778975741239892,
       "arl1_steps": null
      }
     },
@@ -439,38 +439,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6015,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5998,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 11,
-      "n_false_episodes": 11,
+      "n_episodes": 12,
+      "n_false_episodes": 12,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.75,
+      "far_per_1000": 3.0,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.712418300653594,
+      "far_rc": 3.0,
+      "arl0_steps": 8.637149028077754,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 11,
-      "n_false_episodes": 11,
+      "n_episodes": 12,
+      "n_false_episodes": 12,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.75,
+      "far_per_1000": 3.0,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.712418300653594,
+      "far_rc": 3.0,
+      "arl0_steps": 8.637149028077754,
       "arl1_steps": null
      }
     },
@@ -709,19 +709,19 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6480,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6508,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.0,
+      "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
       "arl0_steps": 10.956164383561644,
@@ -729,15 +729,15 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.0,
+      "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
       "arl0_steps": 10.956164383561644,
@@ -979,11 +979,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5516,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5464,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -999,7 +999,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1249,11 +1249,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5170,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5189,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1264,12 +1264,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.63563829787234,
+      "arl0_steps": 10.607427055702917,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1280,7 +1280,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.63563829787234,
+      "arl0_steps": 10.607427055702917,
       "arl1_steps": null
      }
     },
@@ -1519,11 +1519,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4852,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4842,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1539,7 +1539,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1789,11 +1789,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5629,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5645,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1804,12 +1804,12 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.3333333333333335,
-      "arl0_steps": 8.906458797327394,
+      "arl0_steps": 8.731441048034934,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -1820,7 +1820,7 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.3333333333333335,
-      "arl0_steps": 8.906458797327394,
+      "arl0_steps": 8.731441048034934,
       "arl1_steps": null
      }
     },
@@ -2059,11 +2059,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6229,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6213,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2074,12 +2074,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.712418300653594,
+      "arl0_steps": 8.693478260869565,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2090,7 +2090,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.712418300653594,
+      "arl0_steps": 8.693478260869565,
       "arl1_steps": null
      }
     },
@@ -2329,11 +2329,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4833,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4803,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2344,12 +2344,12 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.109339407744875,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2360,7 +2360,7 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.109339407744875,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      }
     },
@@ -2599,11 +2599,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5479,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5472,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2614,12 +2614,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 10.333333333333334,
+      "arl0_steps": 10.253846153846155,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2630,7 +2630,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 10.333333333333334,
+      "arl0_steps": 10.253846153846155,
       "arl1_steps": null
      }
     },
@@ -2869,11 +2869,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5485,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5502,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -2889,7 +2889,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3139,11 +3139,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5810,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5848,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3154,12 +3154,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.321678321678322,
+      "arl0_steps": 9.3,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3170,7 +3170,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.321678321678322,
+      "arl0_steps": 9.3,
       "arl1_steps": null
      }
     },
@@ -3409,38 +3409,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5344,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5314,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 8,
+      "n_false_episodes": 8,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.0,
       "median_delay_steps": null,
-      "far_rc": 3.0,
-      "arl0_steps": 8.508510638297873,
+      "far_rc": 2.6666666666666665,
+      "arl0_steps": 8.526652452025587,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 8,
+      "n_false_episodes": 8,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.0,
       "median_delay_steps": null,
-      "far_rc": 3.0,
-      "arl0_steps": 8.508510638297873,
+      "far_rc": 2.6666666666666665,
+      "arl0_steps": 8.526652452025587,
       "arl1_steps": null
      }
     },
@@ -3679,11 +3679,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5979,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6001,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3699,7 +3699,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3949,11 +3949,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 7660,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 7690,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3964,12 +3964,12 @@
       "far_per_1000": 5.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.866962305986696,
+      "arl0_steps": 8.78901098901099,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -3980,7 +3980,7 @@
       "far_per_1000": 5.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.866962305986696,
+      "arl0_steps": 8.78901098901099,
       "arl1_steps": null
      }
     },
@@ -4219,11 +4219,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5953,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5920,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4234,12 +4234,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.551451187335092,
+      "arl0_steps": 10.523684210526316,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4250,7 +4250,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.551451187335092,
+      "arl0_steps": 10.523684210526316,
       "arl1_steps": null
      }
     },
@@ -4489,11 +4489,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6115,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6091,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4504,12 +4504,12 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.659420289855072,
+      "arl0_steps": 9.61298076923077,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4520,7 +4520,7 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.659420289855072,
+      "arl0_steps": 9.61298076923077,
       "arl1_steps": null
      }
     },
@@ -4759,11 +4759,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5289,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5249,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4774,12 +4774,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.13013698630137,
+      "arl0_steps": 9.109339407744875,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -4790,7 +4790,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.13013698630137,
+      "arl0_steps": 9.109339407744875,
       "arl1_steps": null
      }
     },
@@ -5029,11 +5029,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5215,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5209,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5049,7 +5049,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5299,11 +5299,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5933,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5948,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5314,12 +5314,12 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.476303317535544,
+      "arl0_steps": 9.566985645933014,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5330,7 +5330,7 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.476303317535544,
+      "arl0_steps": 9.566985645933014,
       "arl1_steps": null
      }
     },
@@ -5569,11 +5569,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4406,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4394,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5584,12 +5584,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 11.458452722063038,
+      "arl0_steps": 11.425714285714285,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5600,7 +5600,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 11.458452722063038,
+      "arl0_steps": 11.425714285714285,
       "arl1_steps": null
      }
     },
@@ -5839,11 +5839,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4701,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4668,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -5859,7 +5859,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6109,11 +6109,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5487,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5511,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6124,12 +6124,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.986516853932585,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6140,7 +6140,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.986516853932585,
       "arl1_steps": null
      }
     },
@@ -6379,11 +6379,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5174,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5217,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6399,7 +6399,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6649,11 +6649,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6164,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6145,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6664,12 +6664,12 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.3333333333333335,
-      "arl0_steps": 10.280205655526993,
+      "arl0_steps": 10.333333333333334,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6680,7 +6680,7 @@
       "far_per_1000": 3.0,
       "median_delay_steps": null,
       "far_rc": 3.3333333333333335,
-      "arl0_steps": 10.280205655526993,
+      "arl0_steps": 10.333333333333334,
       "arl1_steps": null
      }
     },
@@ -6919,11 +6919,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5014,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4979,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6934,12 +6934,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.149746192893401,
+      "arl0_steps": 10.124050632911393,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -6950,7 +6950,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.149746192893401,
+      "arl0_steps": 10.124050632911393,
       "arl1_steps": null
      }
     },
@@ -7189,11 +7189,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4922,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4921,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7204,12 +7204,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.431603773584905,
+      "arl0_steps": 9.409411764705883,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7220,7 +7220,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.431603773584905,
+      "arl0_steps": 9.409411764705883,
       "arl1_steps": null
      }
     },
@@ -7459,11 +7459,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5235,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5239,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7474,12 +7474,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.659420289855072,
+      "arl0_steps": 9.636144578313253,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7490,7 +7490,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.659420289855072,
+      "arl0_steps": 9.636144578313253,
       "arl1_steps": null
      }
     },
@@ -7729,11 +7729,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6259,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6228,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7743,13 +7743,13 @@
       "f1": null,
       "far_per_1000": 3.5,
       "median_delay_steps": null,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": 9.109339407744875,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -7759,7 +7759,7 @@
       "f1": null,
       "far_per_1000": 3.5,
       "median_delay_steps": null,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": 9.109339407744875,
       "arl1_steps": null
      }
@@ -7999,11 +7999,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6002,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5979,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8019,7 +8019,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8269,11 +8269,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5990,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6008,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8284,12 +8284,12 @@
       "far_per_1000": 4.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.83739837398374,
+      "arl0_steps": 10.926229508196721,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8300,7 +8300,7 @@
       "far_per_1000": 4.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.83739837398374,
+      "arl0_steps": 10.926229508196721,
       "arl1_steps": null
      }
     },
@@ -8539,11 +8539,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6007,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6003,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8559,7 +8559,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -8809,38 +8809,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6398,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6274,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.0,
+      "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.956164383561644,
+      "arl0_steps": 11.016528925619834,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.0,
+      "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.956164383561644,
+      "arl0_steps": 11.016528925619834,
       "arl1_steps": null
      }
     },
@@ -9079,38 +9079,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5565,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5607,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 3.0,
-      "arl0_steps": 9.61298076923077,
+      "far_rc": 3.3333333333333335,
+      "arl0_steps": 9.498812351543943,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 3.0,
-      "arl0_steps": 9.61298076923077,
+      "far_rc": 3.3333333333333335,
+      "arl0_steps": 9.498812351543943,
       "arl1_steps": null
      }
     },
@@ -9349,38 +9349,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5257,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5334,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.926229508196721,
+      "far_rc": 3.0,
+      "arl0_steps": 10.808108108108108,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 10.926229508196721,
+      "far_rc": 3.0,
+      "arl0_steps": 10.808108108108108,
       "arl1_steps": null
      }
     },
@@ -9619,11 +9619,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4842,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4806,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -9634,12 +9634,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.946308724832214,
+      "arl0_steps": 8.966367713004484,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -9650,7 +9650,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.946308724832214,
+      "arl0_steps": 8.966367713004484,
       "arl1_steps": null
      }
     },
@@ -9889,11 +9889,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5595,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5587,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -9904,12 +9904,12 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.847345132743364,
+      "arl0_steps": 8.906458797327394,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -9920,7 +9920,7 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.847345132743364,
+      "arl0_steps": 8.906458797327394,
       "arl1_steps": null
      }
     },
@@ -10159,38 +10159,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6251,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6379,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.78901098901099,
+      "far_rc": 3.0,
+      "arl0_steps": 8.808370044052863,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 9,
-      "n_false_episodes": 9,
+      "n_episodes": 10,
+      "n_false_episodes": 10,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 2.25,
+      "far_per_1000": 2.5,
       "median_delay_steps": null,
-      "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.78901098901099,
+      "far_rc": 3.0,
+      "arl0_steps": 8.808370044052863,
       "arl1_steps": null
      }
     },
@@ -10429,11 +10429,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4798,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4761,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -10444,12 +10444,12 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.343457943925234,
+      "arl0_steps": 9.409411764705883,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -10460,7 +10460,7 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.343457943925234,
+      "arl0_steps": 9.409411764705883,
       "arl1_steps": null
      }
     },
@@ -10699,11 +10699,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5517,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5548,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -10714,12 +10714,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 10.496062992125983,
+      "arl0_steps": 10.551451187335092,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -10730,7 +10730,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 10.496062992125983,
+      "arl0_steps": 10.551451187335092,
       "arl1_steps": null
      }
     },
@@ -10969,11 +10969,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5462,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5478,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -10984,12 +10984,12 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.847345132743364,
+      "arl0_steps": 8.886666666666667,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11000,7 +11000,7 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.847345132743364,
+      "arl0_steps": 8.886666666666667,
       "arl1_steps": null
      }
     },
@@ -11239,11 +11239,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5766,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5767,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11254,12 +11254,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.431603773584905,
+      "arl0_steps": 9.453900709219859,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11270,7 +11270,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.431603773584905,
+      "arl0_steps": 9.453900709219859,
       "arl1_steps": null
      }
     },
@@ -11509,11 +11509,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5270,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5286,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11524,12 +11524,12 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.674620390455532,
+      "arl0_steps": 8.693478260869565,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11540,7 +11540,7 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.674620390455532,
+      "arl0_steps": 8.693478260869565,
       "arl1_steps": null
      }
     },
@@ -11779,11 +11779,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5980,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5974,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11794,12 +11794,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.13013698630137,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -11810,7 +11810,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.13013698630137,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      }
     },
@@ -12049,11 +12049,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 7590,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 7669,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12064,12 +12064,12 @@
       "far_per_1000": 5.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.926339285714286,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12080,7 +12080,7 @@
       "far_per_1000": 5.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.926339285714286,
       "arl1_steps": null
      }
     },
@@ -12319,11 +12319,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5906,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5923,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12339,7 +12339,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12589,11 +12589,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6140,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6242,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12604,12 +12604,12 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.849753694581281,
+      "arl0_steps": 9.898514851485148,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12620,7 +12620,7 @@
       "far_per_1000": 2.0,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.849753694581281,
+      "arl0_steps": 9.898514851485148,
       "arl1_steps": null
      }
     },
@@ -12859,11 +12859,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5246,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5223,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -12879,7 +12879,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13129,11 +13129,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5284,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5312,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13144,12 +13144,12 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.801470588235293,
+      "arl0_steps": 9.777506112469437,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13160,7 +13160,7 @@
       "far_per_1000": 2.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.801470588235293,
+      "arl0_steps": 9.777506112469437,
       "arl1_steps": null
      }
     },
@@ -13399,11 +13399,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5965,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5931,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13414,12 +13414,12 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.589928057553957,
+      "arl0_steps": 9.61298076923077,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13430,7 +13430,7 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.589928057553957,
+      "arl0_steps": 9.61298076923077,
       "arl1_steps": null
      }
     },
@@ -13669,11 +13669,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4388,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4444,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13689,7 +13689,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13939,11 +13939,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4651,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4665,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13954,12 +13954,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.972568578553616,
+      "arl0_steps": 10.022556390977444,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -13970,7 +13970,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 9.972568578553616,
+      "arl0_steps": 10.022556390977444,
       "arl1_steps": null
      }
     },
@@ -14209,11 +14209,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5496,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5480,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -14224,12 +14224,12 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.047511312217194,
+      "arl0_steps": 9.068027210884354,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -14240,7 +14240,7 @@
       "far_per_1000": 2.75,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.047511312217194,
+      "arl0_steps": 9.068027210884354,
       "arl1_steps": null
      }
     },
@@ -14479,11 +14479,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5162,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5193,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -14499,7 +14499,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -14749,38 +14749,38 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6177,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6165,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 14,
-      "n_false_episodes": 14,
+      "n_episodes": 15,
+      "n_false_episodes": 15,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.5,
+      "far_per_1000": 3.75,
       "median_delay_steps": null,
-      "far_rc": 4.0,
-      "arl0_steps": 10.496062992125983,
+      "far_rc": 4.333333333333333,
+      "arl0_steps": 10.441253263707571,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
-      "n_episodes": 14,
-      "n_false_episodes": 14,
+      "n_episodes": 15,
+      "n_false_episodes": 15,
       "precision": 0.0,
       "f1": null,
-      "far_per_1000": 3.5,
+      "far_per_1000": 3.75,
       "median_delay_steps": null,
-      "far_rc": 4.0,
-      "arl0_steps": 10.496062992125983,
+      "far_rc": 4.333333333333333,
+      "arl0_steps": 10.441253263707571,
       "arl1_steps": null
      }
     },
@@ -15019,11 +15019,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4968,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4982,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15039,7 +15039,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15289,11 +15289,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4882,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4888,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15309,7 +15309,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15559,11 +15559,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5166,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5108,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15579,7 +15579,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15829,11 +15829,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6244,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6301,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15844,12 +15844,12 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.151029748283753,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -15860,7 +15860,7 @@
       "far_per_1000": 3.25,
       "median_delay_steps": null,
       "far_rc": 3.0,
-      "arl0_steps": 9.151029748283753,
+      "arl0_steps": 9.172018348623853,
       "arl1_steps": null
      }
     },
@@ -16099,11 +16099,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6024,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6049,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -16114,12 +16114,12 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.946308724832214,
       "arl1_steps": null
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 0,
       "n_detected": 0,
       "recall": null,
@@ -16130,7 +16130,7 @@
       "far_per_1000": 2.5,
       "median_delay_steps": null,
       "far_rc": 2.6666666666666665,
-      "arl0_steps": 8.966367713004484,
+      "arl0_steps": 8.946308724832214,
       "arl1_steps": null
      }
     },
@@ -16369,11 +16369,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6201,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6242,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -16389,7 +16389,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -16639,37 +16639,37 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6164,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6143,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 12,
-      "n_false_episodes": 11,
-      "precision": 0.15384615384615385,
-      "f1": 0.2666666666666667,
-      "far_per_1000": 2.75,
+      "n_episodes": 13,
+      "n_false_episodes": 12,
+      "precision": 0.14285714285714285,
+      "f1": 0.25,
+      "far_per_1000": 3.0,
       "median_delay_steps": 57.5,
-      "far_rc": 2.6666666666666665,
+      "far_rc": 3.0,
       "arl0_steps": null,
       "arl1_steps": 57.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 12,
-      "n_false_episodes": 11,
-      "precision": 0.15384615384615385,
-      "f1": 0.2666666666666667,
-      "far_per_1000": 2.75,
+      "n_episodes": 13,
+      "n_false_episodes": 12,
+      "precision": 0.14285714285714285,
+      "f1": 0.25,
+      "far_per_1000": 3.0,
       "median_delay_steps": 57.5,
-      "far_rc": 2.6666666666666665,
+      "far_rc": 3.0,
       "arl0_steps": null,
       "arl1_steps": 57.5
      }
@@ -16909,19 +16909,19 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6502,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6520,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 13,
-      "n_false_episodes": 12,
-      "precision": 0.14285714285714285,
-      "f1": 0.25,
-      "far_per_1000": 3.0,
+      "n_episodes": 12,
+      "n_false_episodes": 11,
+      "precision": 0.15384615384615385,
+      "f1": 0.2666666666666667,
+      "far_per_1000": 2.75,
       "median_delay_steps": 50.5,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
@@ -16929,15 +16929,15 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 13,
-      "n_false_episodes": 11,
-      "precision": 0.15384615384615385,
-      "f1": 0.2666666666666667,
-      "far_per_1000": 2.75,
+      "n_episodes": 12,
+      "n_false_episodes": 10,
+      "precision": 0.16666666666666666,
+      "f1": 0.2857142857142857,
+      "far_per_1000": 2.5,
       "median_delay_steps": 50.5,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
@@ -17179,11 +17179,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5669,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5608,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17199,7 +17199,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17449,11 +17449,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5252,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5274,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17469,7 +17469,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17719,11 +17719,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4893,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4877,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17739,7 +17739,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -17989,11 +17989,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5752,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5771,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18009,7 +18009,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18259,11 +18259,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6416,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6385,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18279,7 +18279,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18529,11 +18529,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4945,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4921,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18549,15 +18549,15 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
       "n_episodes": 13,
-      "n_false_episodes": 11,
-      "precision": 0.15384615384615385,
-      "f1": 0.2666666666666667,
-      "far_per_1000": 2.75,
+      "n_false_episodes": 12,
+      "precision": 0.14285714285714285,
+      "f1": 0.25,
+      "far_per_1000": 3.0,
       "median_delay_steps": 52.0,
       "far_rc": 3.0,
       "arl0_steps": null,
@@ -18799,11 +18799,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5515,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5500,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -18819,7 +18819,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19069,11 +19069,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5587,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5594,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19089,7 +19089,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19339,11 +19339,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5947,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5989,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19359,7 +19359,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19609,37 +19609,37 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5461,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5431,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
-      "n_false_episodes": 9,
-      "precision": 0.18181818181818182,
-      "f1": 0.3076923076923077,
-      "far_per_1000": 2.25,
+      "n_episodes": 9,
+      "n_false_episodes": 8,
+      "precision": 0.2,
+      "f1": 0.33333333333333337,
+      "far_per_1000": 2.0,
       "median_delay_steps": 83.0,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 83.0
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
-      "n_false_episodes": 9,
-      "precision": 0.18181818181818182,
-      "f1": 0.3076923076923077,
-      "far_per_1000": 2.25,
+      "n_episodes": 9,
+      "n_false_episodes": 8,
+      "precision": 0.2,
+      "f1": 0.33333333333333337,
+      "far_per_1000": 2.0,
       "median_delay_steps": 83.0,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 83.0
      }
@@ -19879,11 +19879,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6079,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6091,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -19899,7 +19899,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20149,11 +20149,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 7748,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 7779,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20169,7 +20169,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20419,11 +20419,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5959,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5932,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20439,7 +20439,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20689,11 +20689,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6242,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6218,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20709,7 +20709,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20959,11 +20959,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5381,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5333,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -20979,7 +20979,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21229,11 +21229,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5286,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5285,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21249,7 +21249,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21499,11 +21499,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6044,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6051,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21519,7 +21519,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21769,11 +21769,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4489,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4482,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -21789,7 +21789,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22039,11 +22039,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4856,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4833,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22059,7 +22059,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22309,11 +22309,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5561,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5582,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22329,7 +22329,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22579,11 +22579,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5245,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5279,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22599,7 +22599,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22849,11 +22849,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6175,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6162,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -22869,7 +22869,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23119,11 +23119,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5083,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5050,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23139,7 +23139,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23389,11 +23389,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4997,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4991,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23409,7 +23409,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23659,11 +23659,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5438,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5447,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23679,7 +23679,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23929,11 +23929,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6401,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6364,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23943,13 +23943,13 @@
       "f1": 0.2222222222222222,
       "far_per_1000": 3.5,
       "median_delay_steps": 73.5,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 73.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -23959,7 +23959,7 @@
       "f1": 0.2222222222222222,
       "far_per_1000": 3.5,
       "median_delay_steps": 73.5,
-      "far_rc": 3.0,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 73.5
      }
@@ -24199,11 +24199,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5983,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5969,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -24219,7 +24219,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -24469,11 +24469,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6079,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6112,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -24489,7 +24489,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -24739,31 +24739,31 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6060,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6041,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 11,
-      "n_false_episodes": 10,
-      "precision": 0.16666666666666666,
-      "f1": 0.2857142857142857,
-      "far_per_1000": 2.5,
+      "n_episodes": 12,
+      "n_false_episodes": 11,
+      "precision": 0.15384615384615385,
+      "f1": 0.2666666666666667,
+      "far_per_1000": 2.75,
       "median_delay_steps": 6.5,
-      "far_rc": 2.3333333333333335,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 6.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 11,
+      "n_episodes": 12,
       "n_false_episodes": 9,
       "precision": 0.18181818181818182,
       "f1": 0.3076923076923077,
@@ -25009,19 +25009,19 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6562,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6601,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
-      "precision": 0.14285714285714285,
-      "f1": 0.25,
-      "far_per_1000": 3.0,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
+      "precision": 0.15384615384615385,
+      "f1": 0.2666666666666667,
+      "far_per_1000": 2.75,
       "median_delay_steps": 2.0,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
@@ -25029,15 +25029,15 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 12,
-      "n_false_episodes": 12,
-      "precision": 0.14285714285714285,
-      "f1": 0.25,
-      "far_per_1000": 3.0,
+      "n_episodes": 11,
+      "n_false_episodes": 11,
+      "precision": 0.15384615384615385,
+      "f1": 0.2666666666666667,
+      "far_per_1000": 2.75,
       "median_delay_steps": 2.0,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
@@ -25279,11 +25279,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5594,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5542,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -25292,14 +25292,14 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 13.0,
+      "median_delay_steps": 10.5,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
-      "arl1_steps": 13.0
+      "arl1_steps": 10.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -25308,10 +25308,10 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 13.0,
+      "median_delay_steps": 10.5,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
-      "arl1_steps": 13.0
+      "arl1_steps": 10.5
      }
     },
     {
@@ -25549,11 +25549,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5242,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5252,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -25562,14 +25562,14 @@
       "precision": 0.18181818181818182,
       "f1": 0.3076923076923077,
       "far_per_1000": 2.25,
-      "median_delay_steps": 58.5,
+      "median_delay_steps": 1.0,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
-      "arl1_steps": 58.5
+      "arl1_steps": 1.0
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -25578,10 +25578,10 @@
       "precision": 0.18181818181818182,
       "f1": 0.3076923076923077,
       "far_per_1000": 2.25,
-      "median_delay_steps": 58.5,
+      "median_delay_steps": 1.0,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
-      "arl1_steps": 58.5
+      "arl1_steps": 1.0
      }
     },
     {
@@ -25819,11 +25819,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4900,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4892,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -25839,7 +25839,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26089,11 +26089,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5689,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5716,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26102,26 +26102,26 @@
       "precision": 0.15384615384615385,
       "f1": 0.2666666666666667,
       "far_per_1000": 2.75,
-      "median_delay_steps": 77.5,
+      "median_delay_steps": 75.0,
       "far_rc": 3.0,
       "arl0_steps": null,
-      "arl1_steps": 77.5
+      "arl1_steps": 75.0
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
       "n_episodes": 13,
-      "n_false_episodes": 10,
-      "precision": 0.16666666666666666,
-      "f1": 0.2857142857142857,
-      "far_per_1000": 2.5,
-      "median_delay_steps": 72.5,
-      "far_rc": 2.6666666666666665,
+      "n_false_episodes": 11,
+      "precision": 0.15384615384615385,
+      "f1": 0.2666666666666667,
+      "far_per_1000": 2.75,
+      "median_delay_steps": 70.0,
+      "far_rc": 3.0,
       "arl0_steps": null,
-      "arl1_steps": 72.5
+      "arl1_steps": 70.0
      }
     },
     {
@@ -26359,11 +26359,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6401,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6382,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26372,14 +26372,14 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 69.5,
+      "median_delay_steps": 72.0,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 69.5
+      "arl1_steps": 72.0
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26388,10 +26388,10 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 69.5,
+      "median_delay_steps": 72.0,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 69.5
+      "arl1_steps": 72.0
      }
     },
     {
@@ -26629,11 +26629,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4912,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4880,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26649,7 +26649,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26899,11 +26899,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5537,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5539,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26919,7 +26919,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -26928,10 +26928,10 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 19.5,
+      "median_delay_steps": 17.0,
       "far_rc": 2.6666666666666665,
       "arl0_steps": null,
-      "arl1_steps": 19.5
+      "arl1_steps": 17.0
      }
     },
     {
@@ -27169,11 +27169,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5542,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5557,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -27189,7 +27189,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -27439,11 +27439,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5965,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5998,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -27452,14 +27452,14 @@
       "precision": 0.18181818181818182,
       "f1": 0.3076923076923077,
       "far_per_1000": 2.25,
-      "median_delay_steps": 3.0,
+      "median_delay_steps": 0.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 3.0
+      "arl1_steps": 0.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -27468,10 +27468,10 @@
       "precision": 0.18181818181818182,
       "f1": 0.3076923076923077,
       "far_per_1000": 2.25,
-      "median_delay_steps": 3.0,
+      "median_delay_steps": 0.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 3.0
+      "arl1_steps": 0.5
      }
     },
     {
@@ -27709,39 +27709,39 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5370,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5346,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
-      "n_false_episodes": 8,
-      "precision": 0.2,
-      "f1": 0.33333333333333337,
-      "far_per_1000": 2.0,
-      "median_delay_steps": 71.0,
-      "far_rc": 2.6666666666666665,
+      "n_episodes": 9,
+      "n_false_episodes": 7,
+      "precision": 0.2222222222222222,
+      "f1": 0.3636363636363636,
+      "far_per_1000": 1.75,
+      "median_delay_steps": 73.5,
+      "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 71.0
+      "arl1_steps": 73.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
-      "n_false_episodes": 8,
-      "precision": 0.2,
-      "f1": 0.33333333333333337,
-      "far_per_1000": 2.0,
-      "median_delay_steps": 71.0,
-      "far_rc": 2.6666666666666665,
+      "n_episodes": 9,
+      "n_false_episodes": 7,
+      "precision": 0.2222222222222222,
+      "f1": 0.3636363636363636,
+      "far_per_1000": 1.75,
+      "median_delay_steps": 73.5,
+      "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 71.0
+      "arl1_steps": 73.5
      }
     },
     {
@@ -27979,39 +27979,39 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6010,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6019,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
+      "n_episodes": 9,
       "n_false_episodes": 8,
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 20.5,
+      "median_delay_steps": 15.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 20.5
+      "arl1_steps": 15.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 10,
+      "n_episodes": 9,
       "n_false_episodes": 8,
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 20.5,
+      "median_delay_steps": 15.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 20.5
+      "arl1_steps": 15.5
      }
     },
     {
@@ -28249,11 +28249,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 7725,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 7758,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -28269,7 +28269,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -28519,11 +28519,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5967,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5938,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -28539,7 +28539,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -28789,11 +28789,27 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6178,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6164,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
+      "n_events": 2,
+      "n_detected": 2,
+      "recall": 1.0,
+      "n_episodes": 9,
+      "n_false_episodes": 9,
+      "precision": 0.18181818181818182,
+      "f1": 0.3076923076923077,
+      "far_per_1000": 2.25,
+      "median_delay_steps": 4.5,
+      "far_rc": 2.6666666666666665,
+      "arl0_steps": null,
+      "arl1_steps": 4.5
+     },
+     "lenient": {
+      "mode": "lenient",
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -28803,23 +28819,7 @@
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
       "median_delay_steps": 4.5,
-      "far_rc": 2.3333333333333335,
-      "arl0_steps": null,
-      "arl1_steps": 4.5
-     },
-     "lenient": {
-      "mode": "lenient",
-      "threshold": 0.271543942685007,
-      "n_events": 2,
-      "n_detected": 2,
-      "recall": 1.0,
-      "n_episodes": 9,
-      "n_false_episodes": 7,
-      "precision": 0.2222222222222222,
-      "f1": 0.3636363636363636,
-      "far_per_1000": 1.75,
-      "median_delay_steps": 4.5,
-      "far_rc": 2.3333333333333335,
+      "far_rc": 2.6666666666666665,
       "arl0_steps": null,
       "arl1_steps": 4.5
      }
@@ -29059,11 +29059,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5335,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5291,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29079,7 +29079,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29329,11 +29329,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5254,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5247,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29349,7 +29349,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29599,11 +29599,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6085,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6091,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29619,7 +29619,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29869,11 +29869,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4444,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4426,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -29889,7 +29889,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30139,11 +30139,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 4797,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 4766,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30159,7 +30159,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30409,15 +30409,15 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5586,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5609,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 11,
+      "n_episodes": 10,
       "n_false_episodes": 10,
       "precision": 0.16666666666666666,
       "f1": 0.2857142857142857,
@@ -30429,11 +30429,11 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
-      "n_episodes": 11,
+      "n_episodes": 10,
       "n_false_episodes": 10,
       "precision": 0.16666666666666666,
       "f1": 0.2857142857142857,
@@ -30679,11 +30679,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5283,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5321,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30699,7 +30699,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30949,11 +30949,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6468,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6451,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30962,14 +30962,14 @@
       "precision": 0.15384615384615385,
       "f1": 0.2666666666666667,
       "far_per_1000": 2.75,
-      "median_delay_steps": 74.5,
+      "median_delay_steps": 77.0,
       "far_rc": 3.0,
       "arl0_steps": null,
-      "arl1_steps": 74.5
+      "arl1_steps": 77.0
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -30978,10 +30978,10 @@
       "precision": 0.16666666666666666,
       "f1": 0.2857142857142857,
       "far_per_1000": 2.5,
-      "median_delay_steps": 74.5,
+      "median_delay_steps": 77.0,
       "far_rc": 3.0,
       "arl0_steps": null,
-      "arl1_steps": 74.5
+      "arl1_steps": 77.0
      }
     },
     {
@@ -31219,11 +31219,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5133,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5098,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -31239,7 +31239,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -31489,11 +31489,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5009,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5016,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -31502,14 +31502,14 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 92.0,
+      "median_delay_steps": 94.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 92.0
+      "arl1_steps": 94.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -31518,10 +31518,10 @@
       "precision": 0.2,
       "f1": 0.33333333333333337,
       "far_per_1000": 2.0,
-      "median_delay_steps": 92.0,
+      "median_delay_steps": 94.5,
       "far_rc": 2.3333333333333335,
       "arl0_steps": null,
-      "arl1_steps": 92.0
+      "arl1_steps": 94.5
      }
     },
     {
@@ -31759,11 +31759,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 5256,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 5253,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -31779,7 +31779,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -32029,11 +32029,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6311,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6271,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -32043,13 +32043,13 @@
       "f1": 0.25,
       "far_per_1000": 3.0,
       "median_delay_steps": 77.5,
-      "far_rc": 2.6666666666666665,
+      "far_rc": 2.3333333333333335,
       "arl0_steps": null,
       "arl1_steps": 77.5
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -32059,7 +32059,7 @@
       "f1": 0.2666666666666667,
       "far_per_1000": 2.75,
       "median_delay_steps": 77.5,
-      "far_rc": 2.6666666666666665,
+      "far_rc": 2.3333333333333335,
       "arl0_steps": null,
       "arl1_steps": 77.5
      }
@@ -32299,11 +32299,11 @@
     },
     {
      "detector_id": "m2x-varx-residual",
-     "config_hash": "f21c2485d3e54f2ccf8ff433891d91b88cdb1e7229a7b4bb9f7a374edf4427e7",
-     "n_alarms": 6086,
+     "config_hash": "ae880ab0d6ae4a6ce945e059f0b0bdcd9a2ceb448a9b4988c6204fb2ba6c054f",
+     "n_alarms": 6062,
      "strict": {
       "mode": "strict",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
@@ -32319,7 +32319,7 @@
      },
      "lenient": {
       "mode": "lenient",
-      "threshold": 0.271543942685007,
+      "threshold": 0.2718341683819428,
       "n_events": 2,
       "n_detected": 2,
       "recall": 1.0,
