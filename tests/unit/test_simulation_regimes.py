@@ -10,6 +10,8 @@ import pytest
 from pydantic import ValidationError
 
 from tsi.modules.simulation.application.scenarios import (
+    c0_clean,
+    c1_clean,
     regime_switch_steps,
     s0_value_anomalies,
     s1_relation_change,
@@ -32,7 +34,7 @@ from tsi.shared.domain.model import ChannelRole, ValueType
 SIM = Simulator()
 
 # Golden hashes for seed 1 (see the note in test_simulation.py about NumPy versions).
-# S3a and S3b changed once, when faults became relative to the mode (protocol amendment A5).
+# S3a and S3b changed at A5 (relative faults) and A6e (crash-free stable stretches & mode balance).
 GOLDEN = {
     "S2": (
         "7cb57278b71e06e964916631a0087e1d0fbb2155b9a1678267e8c3dca58c21e4",
@@ -43,12 +45,12 @@ GOLDEN = {
         "46197cdf4a81fbdd35a9e73e9267988ad19f3b45e8e08c62303d54106f20e958",
     ),
     "S3a": (
-        "4a1a15219a2ca7e49e8587fd9b3a71e45874af79236f2be37e5546fa9a0bdf63",
-        "b8be201d3bbbb7d1a0aeede90b433ada83b9a29490fcfdf05f71d056965501d4",
+        "b02a1eba09c22504225e3e3fa4c4e0007216797bdd022ed00e125d6dbd82b820",
+        "2a7aa8fd48ba4614f830727e235992e24d6be36563865863abbbc7d7a8f51048",
     ),
     "S3b": (
-        "2730f8aa30b1f32c96fdb8f6f8ae38f7cc6b76b38ca85e59c39ac2cbf93307e7",
-        "9f5e489113b6248dbd780f25b4f8cacee3b662335b6d09d7abe094a4c1616f9a",
+        "e9eb5910719f2e81b8fe25907bfb464d7e6848121c5945e20c5a5edff50cd37f",
+        "a88904ea414c8cc9574706f9a0a519334c88328de90224075154f17ea09af998",
     ),
 }
 
@@ -197,11 +199,31 @@ class TestScenarioDefinitions:
         for fault in truth.relation_faults:
             assert fault.start_step >= 500
             for switch in switches:
-                # The interval is [start, end): at least 300 steps remain before a switch and
-                # 300 steps after its transition before the fault starts.
+                # The interval is [start, end): at least 50 steps remain before a switch and
+                # 200 steps after its transition before the fault starts (protocol A6e).
                 assert not (
-                    switch - 300 < fault.end_step and fault.start_step < switch + transition + 300
+                    switch - 50 < fault.end_step and fault.start_step < switch + transition + 200
                 )
+
+    def test_s3a_never_crashes_and_balances_faults_across_modes_over_many_seeds(self) -> None:
+        for transition in (0, 50):
+            modes: list[int] = []
+            for seed in range(701, 751):
+                spec = s3a_faults_in_stable_regimes(seed, transition_steps=transition)
+                ctx = SIM.generate(spec).observations.column("ctx.mode")
+                modes.extend(int(ctx[f.start_step]) for f in SIM.ground_truth(spec).relation_faults)
+            assert modes.count(0) == modes.count(1) == 50
+
+    def test_s3b_balances_faults_across_target_modes_and_handles_ramps(self) -> None:
+        modes: list[int] = []
+        for seed in range(701, 731):
+            spec = s3b_fault_at_regime_change(seed, transition_steps=50)
+            ctx = SIM.generate(spec).observations.column("ctx.mode")
+            truth = SIM.ground_truth(spec)
+            modes.extend(int(ctx[f.start_step]) for f in truth.relation_faults)
+            for fault in truth.relation_faults:
+                assert fault.rho_after - fault.rho_before == pytest.approx(-0.5)
+        assert modes.count(0) == modes.count(1) == 30
 
     @pytest.mark.parametrize("seed", [1, 2, 3, 4])
     def test_s3b_faults_start_shortly_after_a_switch(self, seed: int) -> None:
@@ -351,3 +373,28 @@ class TestContextValidation:
         )
 
         assert len(spec.relation_changes) == 1
+
+
+class TestCalibrationScenarios:
+    """C0 and C1 are clean stationary slices of S2's two operating modes (protocol A6c)."""
+
+    def test_c0_and_c1_emit_the_context_channel_with_no_faults_or_switches(self) -> None:
+        for spec, expected_mode in ((c0_clean(901), 0.0), (c1_clean(901), 1.0)):
+            run = SIM.generate(spec)
+            truth = SIM.ground_truth(spec)
+            assert run.observations.n_channels == 9
+            assert run.observations.channel_ids[-1] == "ctx.mode"
+            assert set(np.unique(run.observations.column("ctx.mode"))) == {expected_mode}
+            assert truth.relation_faults == ()
+            assert truth.value_anomalies == ()
+            assert truth.regime_changes == ()
+
+    def test_c1_matches_mode1_correlation_and_mean_shift(self) -> None:
+        r0 = SIM.generate(c0_clean(901).model_copy(update={"seasonal_amplitude": 0.0}))
+        r1 = SIM.generate(c1_clean(901).model_copy(update={"seasonal_amplitude": 0.0}))
+        v0, v1 = r0.observations.values[:, :8], r1.observations.values[:, :8]
+        assert abs(np.corrcoef(v0[:, 0], v0[:, 1])[0, 1] - 0.8) < 0.1
+        assert abs(np.corrcoef(v1[:, 0], v1[:, 1])[0, 1] - 0.2) < 0.15
+        shift = (v1.mean(axis=0) - v0.mean(axis=0)) / v0.std(axis=0)
+        assert np.all(shift > 0.7)
+        assert np.all(shift < 1.3)

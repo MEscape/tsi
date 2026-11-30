@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -27,13 +28,15 @@ class RelationSpec(_Frozen):
 
 class RelationChangeSpec(_Frozen):
     """From ``start_step`` (inclusive) to ``end_step`` (exclusive, default: end of run) the
-    correlation of the pair is ``rho``. Marginal means and variances are unaffected."""
+    correlation of the pair changes to ``rho`` (linearly over ``ramp_steps`` when > 0, or abruptly
+    when 0). Marginal means and variances are unaffected."""
 
     a: int = Field(ge=0)
     b: int = Field(ge=0)
     start_step: int = Field(ge=0)
     end_step: int | None = None
     rho: float = Field(gt=-1.0, lt=1.0)
+    ramp_steps: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")
     def _valid(self) -> RelationChangeSpec:
@@ -42,6 +45,53 @@ class RelationChangeSpec(_Frozen):
         if self.end_step is not None and self.end_step <= self.start_step:
             raise ValueError("end_step must be greater than start_step")
         return self
+
+
+class LaggedRelationSpec(_Frozen):
+    """A directed lag-1 coupling ``weight`` from ``src`` to ``dst`` active during
+    ``[start_step, end_step)`` (default: whole run). Used by scenario S1b (protocol A3c)."""
+
+    src: int = Field(ge=0)
+    dst: int = Field(ge=0)
+    weight: float = Field(gt=-0.95, lt=0.95)
+    start_step: int = Field(default=0, ge=0)
+    end_step: int | None = None
+
+    @model_validator(mode="after")
+    def _valid(self) -> LaggedRelationSpec:
+        if self.src == self.dst:
+            raise ValueError("a lagged relation must connect two different entities")
+        if self.end_step is not None and self.end_step <= self.start_step:
+            raise ValueError("end_step must be greater than start_step")
+        return self
+
+
+class ObservationFaultSpec(_Frozen):
+    """An observation-process fault on one entity during ``[start_step, end_step)`` (ADR-0002).
+
+    ``kind`` is ``stuck`` (holds last value), ``offset`` (adds ``magnitude`` stds), or ``outage``
+    (emits MISSING / NaN). Labelled separately from system anomalies in ground truth."""
+
+    entity: int = Field(ge=0)
+    kind: Literal["stuck", "offset", "outage"]
+    start_step: int = Field(ge=0)
+    end_step: int
+    magnitude: float = 0.0
+
+    @model_validator(mode="after")
+    def _valid(self) -> ObservationFaultSpec:
+        if self.end_step <= self.start_step:
+            raise ValueError("end_step must be greater than start_step")
+        if self.kind == "offset" and self.magnitude == 0.0:
+            raise ValueError("offset fault requires a non-zero magnitude")
+        return self
+
+
+class MissingnessSpec(_Frozen):
+    """Independent random or burst missingness injected into signal channels (scenario S6)."""
+
+    rate: float = Field(ge=0.0, lt=1.0)
+    burst_length: int = Field(default=1, ge=1)
 
 
 class SpikeSpec(_Frozen):
@@ -121,6 +171,13 @@ class ScenarioSpec(_Frozen):
     #: Operating modes with a context channel. When set, ``relations`` must be empty: each mode
     #: carries its own structure.
     context: ContextSpec | None = None
+    #: Directed lag-1 couplings (baseline and fault changes) for scenario S1b (protocol A3c).
+    lagged_relations: tuple[LaggedRelationSpec, ...] = ()
+    lagged_changes: tuple[LaggedRelationSpec, ...] = ()
+    #: Observation-process faults (stuck, offset, outage) for scenario S5 (ADR-0002).
+    observation_faults: tuple[ObservationFaultSpec, ...] = ()
+    #: Independent random or burst missingness for scenario S6 (protocol E3).
+    missingness: MissingnessSpec | None = None
     #: When true the true initial relations are handed to detectors as declared topology.
     declare_topology: bool = False
 
@@ -150,6 +207,13 @@ class ScenarioSpec(_Frozen):
         for shift in self.level_shifts:
             if shift.entity >= n or shift.start_step >= steps or shift.end_step > steps:
                 raise ValueError("level shift lies outside the run")
+        for lag in (*self.lagged_relations, *self.lagged_changes):
+            end = lag.end_step if lag.end_step is not None else steps
+            if max(lag.src, lag.dst) >= n or lag.start_step >= steps or end > steps:
+                raise ValueError("lagged relation lies outside the run or entity range")
+        for obs_fault in self.observation_faults:
+            if obs_fault.entity >= n or obs_fault.start_step >= steps or obs_fault.end_step > steps:
+                raise ValueError("observation fault lies outside the run")
         pairs = [frozenset((r.a, r.b)) for r in self.relations]
         if len(set(pairs)) != len(pairs):
             raise ValueError("each pair of entities may appear only once in relations")

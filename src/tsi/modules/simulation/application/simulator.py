@@ -13,6 +13,7 @@ import numpy as np
 
 from tsi.modules.simulation.contracts.ground_truth import (
     GroundTruth,
+    ObservationFault,
     RegimeChange,
     RelationFault,
     TrueRelation,
@@ -43,9 +44,15 @@ CONTEXT_CHANNEL = "ctx.mode"
 def scenario_hash(spec: ScenarioSpec) -> str:
     """Stable identity of a scenario specification (canonical JSON, SHA-256)."""
     dumped = spec.model_dump(mode="json")
-    if dumped["context"] is None:
-        # Scenarios without context keep the hash they had before ``context`` existed.
-        del dumped["context"]
+    for optional in ("context", "missingness"):
+        if dumped.get(optional) is None:
+            dumped.pop(optional, None)
+    for empty_seq in ("lagged_relations", "lagged_changes", "observation_faults"):
+        if not dumped.get(empty_seq):
+            dumped.pop(empty_seq, None)
+    for change in dumped.get("relation_changes", ()):
+        if change.get("ramp_steps", 0) == 0:
+            change.pop("ramp_steps", None)
     canonical = json.dumps(dumped, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -87,6 +94,7 @@ def _params(spec: ScenarioSpec) -> generator.GeneratorParams:
                 start=c.start_step,
                 end=c.end_step if c.end_step is not None else steps,
                 rho=c.rho,
+                ramp=c.ramp_steps,
             )
             for c in spec.relation_changes
         ),
@@ -105,6 +113,43 @@ def _params(spec: ScenarioSpec) -> generator.GeneratorParams:
         switches=tuple(
             generator.Switch(step=w.step, mode=w.mode, transition=w.transition_steps)
             for w in (context.switches if context else ())
+        ),
+        lagged_base=tuple(
+            generator.LaggedCoupling(
+                src=r.src,
+                dst=r.dst,
+                weight=r.weight,
+                start=r.start_step,
+                end=r.end_step if r.end_step is not None else steps,
+            )
+            for r in spec.lagged_relations
+        ),
+        lagged_changes=tuple(
+            generator.LaggedCoupling(
+                src=r.src,
+                dst=r.dst,
+                weight=r.weight,
+                start=r.start_step,
+                end=r.end_step if r.end_step is not None else steps,
+            )
+            for r in spec.lagged_changes
+        ),
+        observation_faults=tuple(
+            generator.ObservationFaultParam(
+                entity=f.entity,
+                kind=f.kind,
+                start=f.start_step,
+                end=f.end_step,
+                magnitude=f.magnitude,
+            )
+            for f in spec.observation_faults
+        ),
+        missingness=(
+            generator.MissingnessParam(
+                rate=spec.missingness.rate, burst_length=spec.missingness.burst_length
+            )
+            if spec.missingness is not None
+            else None
         ),
     )
 
@@ -141,11 +186,14 @@ class Simulator:
                 )
             )
             entities.append(Entity(id=CONTEXT_ENTITY, kind=GENERIC_KIND))
+        status = np.where(np.isnan(values), ObservationStatus.MISSING, ObservationStatus.OK).astype(
+            np.uint8
+        )
         batch = ObservationBatch(
             channel_ids=tuple(channel_ids),
             times=times,
             values=values,
-            status=np.full(values.shape, ObservationStatus.OK, dtype=np.uint8),
+            status=status,
         )
         declared_pairs = (
             spec.context.modes[spec.context.initial_mode].relations
@@ -200,6 +248,8 @@ class Simulator:
                     end_time=at(c.end),
                     rho_before=c.rho_before,
                     rho_after=c.rho_after,
+                    ramp_steps=c.ramp,
+                    lag=c.lag,
                 )
                 for c in output.applied_changes
             ),
@@ -212,6 +262,18 @@ class Simulator:
                     transition_steps=w.transition,
                 )
                 for w in output.applied_switches
+            ),
+            observation_faults=tuple(
+                ObservationFault(
+                    channel_id=channel_id(f.entity),
+                    kind=f.kind,
+                    start_step=f.start_step,
+                    end_step=f.end_step,
+                    start_time=at(f.start_step),
+                    end_time=at(f.end_step),
+                    magnitude=f.magnitude,
+                )
+                for f in spec.observation_faults
             ),
             value_anomalies=(
                 *(

@@ -36,6 +36,20 @@ class RelationFault(_Frozen):
     end_time: datetime
     rho_before: float
     rho_after: float
+    ramp_steps: int = 0
+    lag: int = 0
+
+
+class ObservationFault(_Frozen):
+    """An observation-process fault (stuck, offset, outage), separate from system anomalies."""
+
+    channel_id: str
+    kind: Literal["stuck", "offset", "outage"]
+    start_step: int
+    end_step: int
+    start_time: datetime
+    end_time: datetime
+    magnitude: float = 0.0
 
 
 class ValueAnomaly(_Frozen):
@@ -67,6 +81,7 @@ class GroundTruth(_Frozen):
     relation_faults: tuple[RelationFault, ...]
     value_anomalies: tuple[ValueAnomaly, ...]
     regime_changes: tuple[RegimeChange, ...] = ()
+    observation_faults: tuple[ObservationFault, ...] = ()
 
 
 class GroundTruthProvider(Protocol):
