@@ -11,8 +11,11 @@ import pytest
 from tsi.bootstrap.wiring import baseline_factories, make_runner, make_simulator
 from tsi.modules.detection.contracts import Detector
 from tsi.modules.evaluation.application.leakage import (
+    context_predictiveness_auroc,
     identifier_invariance,
     metadata_is_label_free,
+    metadata_predictiveness_auroc,
+    roc_auc,
 )
 from tsi.modules.evaluation.application.runner import config_hash
 from tsi.modules.evaluation.contracts import ExperimentSettings, RunManifest
@@ -36,19 +39,19 @@ def result_for(run_result, name: str):  # type: ignore[no-untyped-def]
 
 
 class TestRunner:
-    def test_only_the_residual_correlation_detector_finds_every_change_in_s1(self) -> None:
-        """Measured on this seed: at an equal false-alarm rate the marginal detector (M0) and the
-        lagged-coefficient detector (M2) find nothing, the rolling correlation (M1) some, and the
-        residual-correlation detector (M2r) all. Whole-experiment numbers are in
-        docs/experiments/results_e0_e1.md."""
+    def test_relation_detectors_find_the_changes_while_m0_and_m2_are_blind_on_s1(self) -> None:
+        """Measured on this seed with exact threshold selection (protocol A6a): M0 and M2 find
+        nothing; both M1 and M2r detect both changes at <= 1.0 FAR/1000. Whole-experiment numbers
+        are in docs/experiments/results_e0_e1.md."""
         run = RUNNER.run(s1_relation_change(1), list(FACTORIES.values()), SETTINGS)
 
         assert run.n_true_events == 2
         by_name = {name: result_for(run, name) for name in FACTORIES}
         assert by_name["m0"].lenient.recall == 0.0
         assert by_name["m2"].strict.recall == 0.0
-        assert by_name["m1"].strict.recall == 0.5
+        assert by_name["m1"].strict.recall == 1.0
         assert by_name["m2r"].strict.recall == 1.0
+        assert by_name["m1"].strict.far_per_1000 <= SETTINGS.target_far_per_1000
         assert by_name["m2r"].strict.far_per_1000 <= SETTINGS.target_far_per_1000
 
     def test_m0_finds_value_anomalies_in_s0(self) -> None:
@@ -154,7 +157,25 @@ class TestLeakageChecks:
         simulator = make_simulator()
 
         for spec in (s0_value_anomalies(1), s1_relation_change(1)):
-            assert metadata_is_label_free(simulator.generate(spec))
+            run = simulator.generate(spec)
+            assert metadata_is_label_free(run)
+            assert metadata_predictiveness_auroc(run, simulator.ground_truth(spec)) == 0.5
+
+    def test_context_is_not_predictive_of_faults_in_s3a_and_s3b(self) -> None:
+        from tsi.modules.simulation.application.scenarios import s3b_fault_at_regime_change
+
+        simulator = make_simulator()
+        for factory in (s3a_faults_in_stable_regimes, s3b_fault_at_regime_change):
+            pairs = [
+                (simulator.generate(factory(s)), simulator.ground_truth(factory(s)))
+                for s in range(701, 711)
+            ]
+            assert context_predictiveness_auroc(pairs) < 0.55
+
+    def test_roc_auc_catches_perfect_and_random_predictors(self) -> None:
+        labels = np.array([False, False, True, True])
+        assert roc_auc(np.array([0.1, 0.2, 0.8, 0.9]), labels) == pytest.approx(1.0)
+        assert roc_auc(np.array([0.5, 0.5, 0.5, 0.5]), labels) == pytest.approx(0.5)
 
 
 class TestCalibratedOperatingPoint:
@@ -163,7 +184,7 @@ class TestCalibratedOperatingPoint:
     The seeds here (901+ for calibration, 701+ for evaluation) lie outside the registered ranges
     (101 to 110 and 1 to 30), so the tests do not touch the pre-registered experiments."""
 
-    CAL_SEEDS = (901, 902)
+    CAL_SEEDS = (901, 902, 903, 904)
 
     @pytest.fixture(scope="class")
     def thresholds(self) -> dict[str, float]:
@@ -181,13 +202,32 @@ class TestCalibratedOperatingPoint:
         with pytest.raises(ValueError, match="must be clean"):
             RUNNER.calibrate([s2_regime_changes(901)], [FACTORIES["m1"]], SETTINGS)
 
+    def test_the_calibrated_threshold_hits_near_target_far_on_calibration_runs(
+        self, thresholds: dict[str, float]
+    ) -> None:
+        """Exact calibration must not collapse dense detectors to 1 false episode (protocol A6a)."""
+        cal_specs = [c0_clean(s) for s in self.CAL_SEEDS]
+        for name, factory in FACTORIES.items():
+            total_false = total_steps = 0
+            for spec in cal_specs:
+                run = RUNNER.run_calibrated(spec, [factory], thresholds, SETTINGS)
+                total_false += run.results[0].strict.n_false_episodes
+                total_steps += run.n_steps
+            cal_far = total_false / total_steps * 1000.0
+            assert 0.75 <= cal_far <= SETTINGS.target_far_per_1000, name
+
     def test_the_calibrated_threshold_keeps_false_alarms_near_target_on_a_new_clean_run(
         self, thresholds: dict[str, float]
     ) -> None:
-        run = RUNNER.run_calibrated(c0_clean(903), list(FACTORIES.values()), thresholds, SETTINGS)
+        held_out = [
+            RUNNER.run_calibrated(c0_clean(s), list(FACTORIES.values()), thresholds, SETTINGS)
+            for s in (905, 906)
+        ]
 
-        assert run.n_true_events == 0
-        assert all(r.strict.far_per_1000 <= 3 * SETTINGS.target_far_per_1000 for r in run.results)
+        assert all(run.n_true_events == 0 for run in held_out)
+        for index, name in enumerate(FACTORIES):
+            mean_far = float(np.mean([run.results[index].strict.far_per_1000 for run in held_out]))
+            assert mean_far <= 3 * SETTINGS.target_far_per_1000, name
 
     def test_a_calibrated_run_applies_the_fixed_threshold_and_says_so(
         self, thresholds: dict[str, float]

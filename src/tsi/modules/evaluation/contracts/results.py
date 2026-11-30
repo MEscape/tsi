@@ -10,14 +10,13 @@ class _Frozen(BaseModel):
 
 
 class ExperimentSettings(_Frozen):
-    """Evaluation parameters; their defaults are the frozen v1.0 protocol values (section 7)."""
+    """Evaluation parameters; defaults match protocol v1.0 (section 7 & amendment A6)."""
 
     protocol_version: str = "1.0"
     tolerance_steps: int = Field(default=200, ge=1)
     merge_gap_steps: int = Field(default=50, ge=0)
     target_far_per_1000: float = Field(default=1.0, ge=0.0)
     chunk_rows: int = Field(default=100, ge=1)
-    threshold_candidates: int = Field(default=40, ge=2)
 
 
 class OperatingPoint(_Frozen):
@@ -33,6 +32,8 @@ class OperatingPoint(_Frozen):
     far_per_1000: float
     median_delay_steps: float | None
     far_rc: float | None = None  # false episodes per legitimate regime change (None: no regimes)
+    arl0_steps: float | None = None  # average run length on fault-free stretches (A3b)
+    arl1_steps: float | None = None  # mean detection delay over detected events (A3b)
 
 
 class DetectorResult(_Frozen):
@@ -64,3 +65,6 @@ class RunManifest(_Frozen):
     lock_hash: str
     settings: ExperimentSettings
     runs: tuple[RunResult, ...]
+    protocol_hash: str | None = None
+    python_version: str | None = None
+    platform_info: str | None = None

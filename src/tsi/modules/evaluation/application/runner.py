@@ -25,6 +25,8 @@ from tsi.modules.evaluation.domain.matching import (
     Metrics,
     Mode,
     TruthEvent,
+    arl0,
+    arl1,
     at_matched_far,
     calibrate_threshold,
     compute_metrics,
@@ -69,7 +71,13 @@ def feed(detector: Detector, run: ObservationRun, chunk_rows: int) -> list[Alarm
     return alarms
 
 
-def _operating_point(mode: Mode, metrics: Metrics) -> OperatingPoint:
+def _operating_point(
+    mode: Mode,
+    metrics: Metrics,
+    *,
+    arl0_steps: float | None = None,
+    arl1_steps: float | None = None,
+) -> OperatingPoint:
     return OperatingPoint(
         mode=mode,
         threshold=None if math.isinf(metrics.threshold) else metrics.threshold,
@@ -83,6 +91,8 @@ def _operating_point(mode: Mode, metrics: Metrics) -> OperatingPoint:
         far_per_1000=metrics.far_per_1000,
         median_delay_steps=metrics.median_delay,
         far_rc=metrics.far_rc,
+        arl0_steps=arl0_steps,
+        arl1_steps=arl1_steps,
     )
 
 
@@ -129,23 +139,30 @@ class ExperimentRunner:
         run, events, regime_steps, scored = self._score(spec, factories, settings)
         results = []
         for item in scored:
-            points = {
-                mode: _operating_point(
+            points: dict[Mode, OperatingPoint] = {}
+            for mode in ("strict", "lenient"):
+                m = at_matched_far(
+                    item.table,
+                    events,
+                    run.observations.n_rows,
+                    settings.tolerance_steps,
+                    settings.merge_gap_steps,
                     mode,
-                    at_matched_far(
-                        item.table,
-                        events,
-                        run.observations.n_rows,
-                        settings.tolerance_steps,
-                        settings.merge_gap_steps,
-                        mode,
-                        settings.target_far_per_1000,
-                        settings.threshold_candidates,
-                        regime_steps,
+                    settings.target_far_per_1000,
+                    regime_steps,
+                )
+                points[mode] = _operating_point(
+                    mode,
+                    m,
+                    arl0_steps=(
+                        arl0(item.table, run.observations.n_rows, m.threshold)
+                        if not events
+                        else None
+                    ),
+                    arl1_steps=arl1(
+                        item.table, events, settings.tolerance_steps, mode, m.threshold
                     ),
                 )
-                for mode in ("strict", "lenient")
-            }
             results.append(self._result(item, points["strict"], points["lenient"]))
         return self._run_result(spec, run, events, regime_steps, results, "oracle_matched_far")
 
@@ -171,7 +188,6 @@ class ExperimentRunner:
                 steps,
                 settings.merge_gap_steps,
                 settings.target_far_per_1000,
-                settings.threshold_candidates,
             )
             for detector_id, detector_tables in tables.items()
         }
@@ -188,24 +204,43 @@ class ExperimentRunner:
         results = []
         for item in scored:
             threshold = thresholds[item.detector.detector_id]
-            points = {
-                mode: _operating_point(
+            points: dict[Mode, OperatingPoint] = {}
+            for mode in ("strict", "lenient"):
+                m = compute_metrics(
+                    item.table,
+                    events,
+                    run.observations.n_rows,
+                    settings.tolerance_steps,
+                    settings.merge_gap_steps,
                     mode,
-                    compute_metrics(
-                        item.table,
-                        events,
-                        run.observations.n_rows,
-                        settings.tolerance_steps,
-                        settings.merge_gap_steps,
-                        mode,
-                        threshold,
-                        regime_steps,
-                    ),
+                    threshold,
+                    regime_steps,
                 )
-                for mode in ("strict", "lenient")
-            }
+                points[mode] = _operating_point(
+                    mode,
+                    m,
+                    arl0_steps=(
+                        arl0(item.table, run.observations.n_rows, threshold) if not events else None
+                    ),
+                    arl1_steps=arl1(item.table, events, settings.tolerance_steps, mode, threshold),
+                )
             results.append(self._result(item, points["strict"], points["lenient"]))
         return self._run_result(spec, run, events, regime_steps, results, "calibrated")
+
+    def context_leakage_auroc(self, specs: Sequence[ScenarioSpec]) -> float:
+        """Evaluate ADR-0013 context-to-fault leakage without exposing GroundTruth to callers."""
+        from tsi.modules.evaluation.application.leakage import context_predictiveness_auroc
+
+        pairs = [(self._generator.generate(spec), self._truth.ground_truth(spec)) for spec in specs]
+        return context_predictiveness_auroc(pairs)
+
+    def metadata_leakage_auroc(self, spec: ScenarioSpec) -> float:
+        """Evaluate E0 metadata-to-fault AUROC without exposing GroundTruth to callers."""
+        from tsi.modules.evaluation.application.leakage import metadata_predictiveness_auroc
+
+        return metadata_predictiveness_auroc(
+            self._generator.generate(spec), self._truth.ground_truth(spec)
+        )
 
     @staticmethod
     def _result(item: _Scored, strict: OperatingPoint, lenient: OperatingPoint) -> DetectorResult:

@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from tsi.modules.evaluation.domain.matching import (
     AlarmRecord,
     AlarmTable,
     TruthEvent,
+    arl0,
+    arl1,
     at_matched_far,
     calibrate_threshold,
+    calibration_error,
     compute_metrics,
 )
 
@@ -59,6 +63,33 @@ class TestDetectionAndDelay:
 
         assert result.n_detected == 0
         assert result.n_false_episodes == 0
+        assert result.precision is None
+        assert result.f1 == 0.0
+
+    def test_late_alarm_plus_false_alarm_gives_zero_precision(self) -> None:
+        result = metrics([relation(PAIR, 200), relation(OTHER, 500)])
+
+        assert result.n_detected == 0
+        assert result.n_false_episodes == 1
+        assert result.precision == 0.0
+        assert result.f1 == 0.0
+
+    def test_fragmented_episodes_on_one_event_do_not_inflate_precision(self) -> None:
+        # Three separated episodes on the same single fault plus one false episode -> precision 1/2
+        alarms = [
+            relation(PAIR, 110),
+            relation(PAIR, 150),
+            relation(PAIR, 200),
+            relation(OTHER, 500),
+        ]
+
+        result = metrics(alarms)
+
+        assert result.n_detected == 1
+        assert result.n_episodes == 4
+        assert result.n_false_episodes == 1
+        assert result.precision == pytest.approx(0.5)
+        assert result.f1 == pytest.approx(2 * 0.5 * 1.0 / (0.5 + 1.0))
 
     def test_an_alarm_before_the_event_is_false(self) -> None:
         result = metrics([relation(PAIR, 99)])
@@ -235,7 +266,7 @@ class TestFalseAlarmsPerRegimeChange:
 
     def test_matched_far_passes_the_regime_changes_through(self) -> None:
         result = at_matched_far(
-            AlarmTable([relation(OTHER, 420, 0.3)]), [], N, TOL, GAP, "strict", 5.0, 10, [400]
+            AlarmTable([relation(OTHER, 420, 0.3)]), [], N, TOL, GAP, "strict", 5.0, [400]
         )
 
         assert result.far_rc == 1.0
@@ -253,7 +284,7 @@ class TestCalibration:
         tables, steps = self.tables()
 
         # 4 false episodes in 2000 steps is 2 per 1000 at the lowest score; target 1 needs 2.
-        threshold = calibrate_threshold(tables, steps, GAP, target_far=1.0, n_candidates=40)
+        threshold = calibrate_threshold(tables, steps, GAP, target_far=1.0)
         kept = [a for t in tables for a in t.scores if a >= threshold]
 
         assert len(kept) == 2
@@ -283,3 +314,109 @@ class TestCalibration:
         run = AlarmTable([relation(OTHER, 100, 0.5), relation(OTHER, 105, 0.5)])
 
         assert calibrate_threshold([run], [1000], GAP, target_far=1.0) == pytest.approx(0.5)
+
+    def test_dense_noise_does_not_collapse_calibration_to_max_score(self) -> None:
+        """Regression test for the 40-quantile tail collapse (protocol A6a): 5,000 low-scoring
+        alarms plus 4 high-scoring episodes in 4,000 steps must yield 4 episodes (FAR 1.0/1000),
+        not jump to max(scores) (1 episode, FAR 0.25/1000)."""
+        rng = np.random.default_rng(7)
+        noise = [
+            relation(frozenset({f"e{k % 8}", f"e{(k + 1) % 8}"}), int(s), float(sc))
+            for k, (s, sc) in enumerate(
+                zip(
+                    rng.integers(0, 4000, size=5000), rng.uniform(0.01, 0.5, size=5000), strict=True
+                )
+            )
+        ]
+        peaks = [
+            relation(OTHER, step, score)
+            for step, score in ((500, 0.9), (1500, 0.8), (2500, 0.7), (3500, 0.6))
+        ]
+        table = AlarmTable(noise + peaks)
+
+        threshold = calibrate_threshold([table], [4000], merge_gap=50, target_far=1.0)
+        m = compute_metrics(table, [], 4000, 200, 50, "strict", threshold)
+
+        assert threshold == pytest.approx(0.6)
+        assert m.n_false_episodes == 4
+        assert m.far_per_1000 == pytest.approx(1.0)
+
+    def test_threshold_is_invariant_to_adding_low_scoring_alarms(self) -> None:
+        """Lowering report_threshold (adding alarms below the operating threshold) must leave the
+        calibrated threshold and matched-FAR metrics unchanged."""
+        base = [
+            relation(PAIR, 120, 0.95),
+            relation(OTHER, 500, 0.85),
+            relation(OTHER, 700, 0.65),
+            relation(OTHER, 900, 0.55),
+        ]
+        extra = [relation(OTHER, 200 + 20 * k, 0.05 + 0.001 * k) for k in range(30)]
+        t_base, t_extra = AlarmTable(base), AlarmTable(base + extra)
+
+        assert calibrate_threshold([t_base], [1000], GAP, 1.0) == pytest.approx(
+            calibrate_threshold([t_extra], [1000], GAP, 1.0)
+        )
+        m_base = at_matched_far(t_base, [EVENT], N, TOL, GAP, "strict", 1.0)
+        m_extra = at_matched_far(t_extra, [EVENT], N, TOL, GAP, "strict", 1.0)
+        assert m_base == m_extra
+
+    def test_episode_splitting_non_monotonicity_is_handled_safely(self) -> None:
+        """At score=0.9 steps 100 and 120 are 2 episodes (gap=20 > 10); at score=0.5 step 110
+        bridges them into 1 episode. A monotone-safe solver must NOT pick 0.5 when target allows 1
+        episode, because raising threshold to 0.9 yields 2 episodes (> target)."""
+        alarms = [relation(OTHER, 100, 0.9), relation(OTHER, 110, 0.5), relation(OTHER, 120, 0.9)]
+        table = AlarmTable(alarms)
+
+        threshold = calibrate_threshold([table], [1000], merge_gap=10, target_far=1.0)
+
+        assert threshold == float("inf")
+
+    def test_exact_sweep_matches_brute_force_on_random_tables(self) -> None:
+        """Cross-check the fast descending interval sweep against brute-force compute_metrics
+        over every unique score across 20 randomized tables (including ties and events)."""
+        rng = np.random.default_rng(123)
+        targets = [frozenset({"e0", "e1"}), frozenset({"e2", "e3"}), frozenset({"e4", "e5"})]
+        for _ in range(20):
+            n_alarms = int(rng.integers(5, 60))
+            alarms = [
+                relation(
+                    targets[int(rng.integers(0, len(targets)))],
+                    int(rng.integers(0, 500)),
+                    float(rng.choice([0.2, 0.4, 0.6, 0.8, 1.0])),
+                )
+                for _ in range(n_alarms)
+            ]
+            events = [TruthEvent("relation", targets[0], 100, 220)]
+            table = AlarmTable(alarms)
+            target_far = float(rng.choice([0.0, 2.0, 4.0, 8.0]))
+
+            fast = at_matched_far(table, events, 500, 40, 15, "strict", target_far)
+
+            unique_desc = sorted({float(s) for s in table.scores}, reverse=True)
+            expected_thresh = float("inf")
+            for cand in unique_desc:
+                if (
+                    compute_metrics(table, events, 500, 40, 15, "strict", cand).far_per_1000
+                    <= target_far
+                ):
+                    expected_thresh = cand
+                else:
+                    break
+            expected = compute_metrics(table, events, 500, 40, 15, "strict", expected_thresh)
+            assert fast == expected
+
+
+class TestCalibrationErrorAndArl:
+    def test_calibration_error_is_relative_deviation(self) -> None:
+        assert calibration_error(1.25, 1.0) == pytest.approx(0.25)
+        assert calibration_error(0.8, 1.0) == pytest.approx(0.2)
+        with pytest.raises(ValueError, match="positive"):
+            calibration_error(0.5, 0.0)
+
+    def test_arl0_and_arl1(self) -> None:
+        table = AlarmTable([relation(PAIR, 120, 1.0), relation(OTHER, 320, 1.0)])
+        # Gaps from warmup=20: 120-20=100, 320-120=200 -> mean 150
+        assert arl0(table, 1000, 0.5, warmup_steps=20) == pytest.approx(150.0)
+        assert arl0(AlarmTable([]), 1000, 0.5, warmup_steps=200) == pytest.approx(800.0)
+        assert arl1(table, [EVENT], TOL, "strict", 0.5) == pytest.approx(20.0)
+        assert arl1(table, [EVENT], TOL, "strict", 2.0) is None
